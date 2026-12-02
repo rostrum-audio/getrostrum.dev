@@ -96,11 +96,14 @@ fixtures. OBS is closed in the OBS page shot, so recording tracks show as unavai
 capture the user’s live session. The home page shows only `mixer.png`, as the demo's no-JavaScript
 fallback; the other screenshots stay for existing links. Replace the image URL’s `?v=` value with
 the new image’s SHA-256 prefix when updating a screenshot, and update its dimensions, alt text and
-caption. Preserve CSP and static assets. Keep everything self-hosted: the Content-Security-Policy
-in `_headers` only allows scripts, styles, fonts and images from this site, so inline `style`
-attributes, inline scripts and external resources will not load (scripts can still set styles
-through `element.style`). Feature and privacy wording follows the app's `README.md` and
-`docs/privacy.md`; update them together.
+caption. Stylesheets and scripts carry the same kind of `?v=` value: when `style.css`,
+`signal-flow.css`, `demo.css`, `site.js` or `demo.js` changes, update its value in every page that
+links it. Cloudflare lets browsers keep CSS and JavaScript for four hours, so an unchanged URL can
+pair a new page with an old stylesheet. Preserve CSP and static assets. Keep everything
+self-hosted: the Content-Security-Policy in `_headers` only allows scripts, styles, fonts and
+images from this site, so inline `style` attributes, inline scripts and external resources will
+not load (scripts can still set styles through `element.style`). Feature and privacy wording
+follows the app's `README.md` and `docs/privacy.md`; update them together.
 
 The demo follows the app: bus colours, default destinations, page layout and result strings
 such as Check Mic's. Update `demo.js` when those change in the app. The demo also drives the
