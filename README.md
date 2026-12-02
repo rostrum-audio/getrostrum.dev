@@ -2,12 +2,12 @@
 
 The website for [Rostrum](https://github.com/rostrum-audio/rostrum), a stream mix console for
 Linux. It is plain hand-written HTML and CSS with a little JavaScript: no framework, no build
-step and no tracking code. The home page's two scripts run the interactive demo (sample data,
-no network or storage) and add copy and pause buttons and scroll effects; the other pages have none.
-Scripts, styles, fonts and images are self-hosted. Cloudflare
-processes serving/security requests; deployed responses also advertise Network Error
-Logging. Web Analytics (RUM) injection is turned off for this zone (2026-11-11). See
-[privacy.html](privacy.html) for these distinctions.
+step and no tracking code. The home page's two scripts run the interactive demo (sample data, no
+network or storage) and add copy and pause buttons and scroll effects; the other pages have
+none. Scripts, styles, fonts and images are self-hosted. Cloudflare processes serving/security
+requests; deployed responses also advertise Network Error Logging. Web Analytics (RUM) injection
+is turned off for this zone (2026-11-11). See [privacy.html](privacy.html) for these
+distinctions.
 
 Bugs and feature requests for the app go to the
 [app repository](https://github.com/rostrum-audio/rostrum/issues).
@@ -88,19 +88,19 @@ source-build minimums separate from the tested AppImage environment. OBS capture
 Stream Mix, VOD Mix and Rostrum Mic separately. Recording tracks 3–6 are optional;
 readiness and matching assignments do not verify recorded sound.
 
-The app screenshots in `images/` are 0.3.0 captures from the release commit's source build, taken
-with the app repository's isolated screenshot harness (`tools/ci/apps-screenshot.py --docs`):
-private PipeWire, WirePlumber and D-Bus, offscreen. Devices and app names are demo fixtures.
-OBS is closed in the OBS page shot, so recording tracks show as unavailable. Never capture the
-user’s live session. The home page shows only `mixer.png`, as the demo's no-JavaScript
-fallback; the other screenshots stay for existing links. Replace
-the image URL’s `?v=` value with the new image’s SHA-256 prefix when updating a
-screenshot, and update its dimensions, alt text and caption. Preserve CSP and static assets.
-Keep everything self-hosted: the
-Content-Security-Policy in `_headers` only allows scripts, styles, fonts and images from this
-site, so inline `style` attributes, inline scripts and external resources will not load (scripts
-can still set styles through `element.style`). Feature and privacy wording follows the app's
-`README.md` and `docs/privacy.md`; update them together.
+The app screenshots in `images/` are source-build captures taken with the app repository's
+isolated screenshot harness (`tools/ci/apps-screenshot.py --docs`): private PipeWire, WirePlumber
+and D-Bus, offscreen. `mixer.png` was retaken for the Headphones and Stream faders (2026-11-18,
+released in 0.4.0); the others come from the 0.3.0 release commit. Devices and app names are demo
+fixtures. OBS is closed in the OBS page shot, so recording tracks show as unavailable. Never
+capture the user’s live session. The home page shows only `mixer.png`, as the demo's no-JavaScript
+fallback; the other screenshots stay for existing links. Replace the image URL’s `?v=` value with
+the new image’s SHA-256 prefix when updating a screenshot, and update its dimensions, alt text and
+caption. Preserve CSP and static assets. Keep everything self-hosted: the Content-Security-Policy
+in `_headers` only allows scripts, styles, fonts and images from this site, so inline `style`
+attributes, inline scripts and external resources will not load (scripts can still set styles
+through `element.style`). Feature and privacy wording follows the app's `README.md` and
+`docs/privacy.md`; update them together.
 
 The demo follows the app: bus colours, default destinations, page layout and result strings
 such as Check Mic's. Update `demo.js` when those change in the app. The demo also drives the
