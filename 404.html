@@ -5,34 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found: Rostrum</title>
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14151c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0c10">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="stage">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
+  <header class="site-header stage">
+    <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Rostrum home">
-        <img src="/favicon.svg" alt="" width="32" height="32">
+        <img src="/favicon.svg" alt="" width="28" height="28">
         <span>Rostrum</span>
       </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#install">Install</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <nav aria-label="Main">
+          <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#install">Install</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main id="main" class="not-found">
-    <div class="wrap narrow">
-      <div class="meters" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main id="main" class="nf stage">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="glow g1"></span>
+      <span class="glow g2"></span>
+      <span class="grid"></span>
+    </div>
+    <div class="wrap nf-inner">
+      <div class="nf-meters" aria-hidden="true">
+        <span class="nf-mic"></span><span class="nf-game"></span><span class="nf-voice"></span><span class="nf-music"></span><span class="nf-alerts"></span><span class="nf-desktop"></span>
+      </div>
+      <p class="nf-code">404 · No signal</p>
       <h1>Nothing on this bus</h1>
       <p>The page you asked for does not exist, or has moved.</p>
-      <div class="actions">
-        <a class="button button-primary" href="/">Go to the home page</a>
-        <a class="button button-secondary" href="https://github.com/rostrum-audio/rostrum">Rostrum on GitHub</a>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/">Go to the home page</a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/rostrum-audio/rostrum">Rostrum on GitHub</a>
       </div>
     </div>
   </main>
+
+  <footer class="site-footer stage">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Rostrum home"><img src="/favicon.svg" alt="" width="24" height="24"><span>Rostrum</span></a>
+        <p>Rostrum is free software by <a href="https://github.com/rostrum-audio">Rostrum Audio</a>, licensed under <a href="https://github.com/rostrum-audio/rostrum/blob/main/LICENSE">Apache-2.0</a>.</p>
+      </div>
+      <nav aria-label="Project links">
+        <ul>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum/discussions">Discussions</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum/wiki">Wiki</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum/issues">Issues</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><!--email_off--><a href="mailto:hello@getrostrum.dev">hello@getrostrum.dev</a><!--/email_off--></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

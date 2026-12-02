@@ -5,426 +5,693 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rostrum: a stream mix console for Linux</title>
   <meta name="description" content="Rostrum splits your game, voice chat, mic, music, alerts and desktop audio into buses, each with Headphones and Stream levels, sent to your headphones, your stream, or both, with optional mic noise removal. Free and open source, for Linux with PipeWire.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14151c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0c10">
   <link rel="canonical" href="https://getrostrum.dev/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="signal-flow.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="site.js" defer></script>
+  <script src="demo.js" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rostrum">
   <meta property="og:title" content="Rostrum: a stream mix console for Linux">
   <meta property="og:description" content="Mix Linux audio with Headphones and Stream levels per bus, for live streams and Twitch VODs, with separate OBS recording tracks.">
   <meta property="og:url" content="https://getrostrum.dev/">
-  <meta property="og:image" content="https://getrostrum.dev/images/social-preview.png">
+  <meta property="og:image" content="https://getrostrum.dev/images/social-preview.png?v=0318cfc4">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Rostrum: a stream mix console for Linux">
+  <meta property="og:image:alt" content="Rostrum: a stream mix console for Linux, not a patchbay.">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
+  <header class="site-header stage">
+    <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Rostrum home">
-        <img src="favicon.svg" alt="" width="32" height="32">
+        <img src="favicon.svg" alt="" width="28" height="28">
         <span>Rostrum</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <ul>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#install">Install</a></li>
-          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
           <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
         </ul>
       </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <nav aria-label="Main">
+          <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <h1 id="hero-title">
-          <picture>
-            <source srcset="images/lockup-on-dark.svg" media="(prefers-color-scheme: dark)">
-            <img src="images/lockup.svg" alt="Rostrum" width="510" height="120">
-          </picture>
-        </h1>
-        <p class="tagline">A stream mix console for Linux, not a patchbay.</p>
-        <p class="lede">
+    <section class="hero stage" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow g1"></span>
+        <span class="glow g2"></span>
+        <span class="glow g3"></span>
+        <span class="beam"></span>
+        <span class="grid"></span>
+      </div>
+      <div class="wrap hero-inner">
+        <a class="pill" href="#new">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>Rostrum 0.4.0 is out</span>
+          <span class="pill-sep" aria-hidden="true"></span>
+          <span class="pill-link">What’s new <span aria-hidden="true">↓</span></span>
+        </a>
+        <h1 id="hero-title" class="hero-title">A stream mix console for Linux, <span class="grad">not a patchbay.</span></h1>
+        <p class="hero-lede">
           Mix game, voice chat, mic, music, alerts and desktop audio in one window. Set a Headphones
           level and a Stream level on each playback bus, choose what reaches the Twitch VOD, and
           record individual buses on separate OBS tracks when you need their audio on its own.
         </p>
-        <div class="actions">
-          <a class="button button-primary" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download 0.4.0 AppImage</a>
-          <a class="button button-secondary" href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0">Release notes</a>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Download 0.4.0 AppImage
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/rostrum-audio/rostrum">View on GitHub</a>
         </div>
-        <p class="hero-note">Free and open source (Apache-2.0). 0.4.0 is available for x86_64. Validated on Ubuntu 26.04; glibc 2.43+ required (Debian 13 and Fedora 43 are below that floor). <a href="#install">Requirements and launch</a>.</p>
+        <p class="hero-note">
+          <span>Free and open source (Apache-2.0)</span>
+          <span>0.4.0 is available for x86_64</span>
+          <span>Validated on Ubuntu 26.04</span>
+          <span class="hero-note-line">glibc 2.43+ required (Debian 13 and Fedora 43 are below that floor). <a href="#install">Requirements and launch</a></span>
+        </p>
 
-        <figure class="shot hero-shot">
-          <button class="zoom" type="button" popovertarget="view-mixer">
-            <span class="visually-hidden">Enlarge screenshot:</span>
-            <img src="images/mixer.png?v=f54cd353" width="1360" height="960"
-                 alt="The Rostrum mixer in a demo session: Headphones and Stream masters above the Mic strip and five playback strips, each with linked Headphones and Stream faders. Include in Twitch VOD is checked on Game and unchecked on Music.">
-          </button>
-        </figure>
+        <div class="hero-demo" id="demo">
+          <div class="demo" data-rostrum-demo role="region" aria-label="Interactive demo of the Rostrum window"></div>
+          <figure class="shot hero-shot" data-demo-fallback>
+            <button class="zoom" type="button" popovertarget="view-mixer">
+              <span class="visually-hidden">Enlarge screenshot:</span>
+              <img src="images/mixer.png?v=f54cd353" width="1360" height="960"
+                   alt="The Rostrum mixer in a demo session: Headphones and Stream masters above the Mic strip and five playback strips, each with linked Headphones and Stream faders. Include in Twitch VOD is checked on Game and unchecked on Music.">
+            </button>
+          </figure>
+        </div>
+      </div>
+
+      <div class="works" aria-labelledby="works-title">
+        <p class="works-label" id="works-title" data-pause-slot="tools-marquee">Fits the tools you already stream with</p>
+        <div class="marquee" id="tools-marquee" data-pausable="the tool list">
+          <ul class="marquee-track">
+            <li class="mq-red">OBS Studio</li>
+            <li class="mq-blue">Discord</li>
+            <li class="mq-purple">Spotify</li>
+            <li class="mq-green">Steam and Proton games</li>
+            <li class="mq-amber">Streamer.bot</li>
+            <li class="mq-teal">OpenDeck</li>
+            <li class="mq-red">Stream Deck buttons</li>
+            <li class="mq-blue">KDE Connect</li>
+            <li class="mq-teal">PipeWire and WirePlumber</li>
+          </ul>
+          <ul class="marquee-track" aria-hidden="true">
+            <li class="mq-red">OBS Studio</li>
+            <li class="mq-blue">Discord</li>
+            <li class="mq-purple">Spotify</li>
+            <li class="mq-green">Steam and Proton games</li>
+            <li class="mq-amber">Streamer.bot</li>
+            <li class="mq-teal">OpenDeck</li>
+            <li class="mq-red">Stream Deck buttons</li>
+            <li class="mq-blue">KDE Connect</li>
+            <li class="mq-teal">PipeWire and WirePlumber</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="about" aria-labelledby="about-title">
+    <section class="new-band" id="new" aria-labelledby="new-title">
+      <div class="wrap new-inner">
+        <div class="new-head" data-reveal>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>New in 0.4.0</p>
+          <h2 id="new-title">Two levels on every bus.</h2>
+          <p><a class="arrow-link" href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0">Full release notes <span aria-hidden="true">→</span></a></p>
+        </div>
+        <ul class="new-list">
+          <li data-reveal>
+            <h3>Headphones and Stream levels</h3>
+            <p>Each playback bus now has Headphones and Stream levels, linked so existing scenes sound the same.</p>
+          </li>
+          <li data-reveal>
+            <h3>Steadier Studio Voice</h3>
+            <p>Studio Voice no longer crackles in the headphones (it now adds 20 ms of delay instead of 10) and starts properly on PipeWire 1.4 instead of falling back to an unfiltered mic.</p>
+          </li>
+          <li data-reveal>
+            <h3>Needs PipeWire 1.4</h3>
+            <p>Rostrum now needs PipeWire 1.4 or newer. Check yours with <code>pipewire --version</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="meters" aria-hidden="true"><span></span><span></span><span></span></div>
-        <h2 id="about-title">Control your mixes</h2>
-        <div class="narrow">
-          <p>
-            Adjust buses with faders, meters, mute and solo. Save a mix as a scene and switch
-            scenes while you stream. Rostrum manages the PipeWire routing behind those controls.
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>How it works</p>
+          <h2 id="how-title">Buses, not wires.</h2>
+          <p class="section-lede">
+            Each source gets a named bus with meters and levels. Playback buses have Headphones and
+            Stream faders, linked so they move together until you unlink them. No ports to connect by hand.
           </p>
+        </div>
+        <div data-reveal>
+          <figure class="signal-flow" id="signal-flow" data-pausable="the routing diagram" data-pause-slot="signal-flow">
+          <svg class="sf-svg sf-wide" viewBox="0 0 960 450" aria-hidden="true" focusable="false">
+          <text class="sf-head" x="0" y="18">Sources</text>
+          <text class="sf-head" x="330" y="18">Buses</text>
+          <text class="sf-head" x="760" y="18">Mixes</text>
+          <g class="sf-bus sf-k-mic"><path class="sf-wire" d="M170,66 H330"/><path class="sf-flow" d="M170,66 H330"/><g class="sf-route is-off" data-route="mic-hp"><path class="sf-wire" d="M500,58 C630.0,58 630.0,109 760,109"/><path class="sf-flow" d="M500,58 C630.0,58 630.0,109 760,109"/></g><g class="sf-route" data-route="mic-live"><path class="sf-wire" d="M500,66 C630.0,66 630.0,221 760,221"/><path class="sf-flow" d="M500,66 C630.0,66 630.0,221 760,221"/></g><g class="sf-route" data-route="mic-vod"><path class="sf-wire" d="M500,74 C630.0,74 630.0,333 760,333"/><path class="sf-flow" d="M500,74 C630.0,74 630.0,333 760,333"/></g><rect class="sf-chip" x="0" y="43.0" width="170" height="46" rx="10"/><text class="sf-app" data-src="mic" x="16" y="66">Your mic</text><rect class="sf-chip" x="330" y="43.0" width="170" height="46" rx="10"/><rect class="sf-mark" x="340" y="54" width="5" height="24" rx="2.5"/><text class="sf-name" x="356" y="66">Mic</text><g class="sf-meter"><rect class="sf-mbar" x="468" y="56" width="4" height="20" rx="2"/><rect class="sf-mbar" x="475" y="56" width="4" height="20" rx="2"/><rect class="sf-mbar" x="482" y="56" width="4" height="20" rx="2"/></g></g>
+          <g class="sf-bus sf-k-game"><path class="sf-wire" d="M170,134 H330"/><path class="sf-flow" d="M170,134 H330"/><g class="sf-route" data-route="game-hp"><path class="sf-wire" d="M500,126 C630.0,126 630.0,115 760,115"/><path class="sf-flow" d="M500,126 C630.0,126 630.0,115 760,115"/></g><g class="sf-route" data-route="game-live"><path class="sf-wire" d="M500,134 C630.0,134 630.0,227 760,227"/><path class="sf-flow" d="M500,134 C630.0,134 630.0,227 760,227"/></g><g class="sf-route" data-route="game-vod"><path class="sf-wire" d="M500,142 C630.0,142 630.0,339 760,339"/><path class="sf-flow" d="M500,142 C630.0,142 630.0,339 760,339"/></g><rect class="sf-chip" x="0" y="111.0" width="170" height="46" rx="10"/><text class="sf-app" data-src="game" x="16" y="134">Steam game</text><rect class="sf-chip" x="330" y="111.0" width="170" height="46" rx="10"/><rect class="sf-mark" x="340" y="122" width="5" height="24" rx="2.5"/><text class="sf-name" x="356" y="134">Game</text><g class="sf-meter"><rect class="sf-mbar" x="468" y="124" width="4" height="20" rx="2"/><rect class="sf-mbar" x="475" y="124" width="4" height="20" rx="2"/><rect class="sf-mbar" x="482" y="124" width="4" height="20" rx="2"/></g></g>
+          <g class="sf-bus sf-k-voice"><path class="sf-wire" d="M170,202 H330"/><path class="sf-flow" d="M170,202 H330"/><g class="sf-route" data-route="voice-hp"><path class="sf-wire" d="M500,194 C630.0,194 630.0,121 760,121"/><path class="sf-flow" d="M500,194 C630.0,194 630.0,121 760,121"/></g><g class="sf-route" data-route="voice-live"><path class="sf-wire" d="M500,202 C630.0,202 630.0,233 760,233"/><path class="sf-flow" d="M500,202 C630.0,202 630.0,233 760,233"/></g><g class="sf-route" data-route="voice-vod"><path class="sf-wire" d="M500,210 C630.0,210 630.0,345 760,345"/><path class="sf-flow" d="M500,210 C630.0,210 630.0,345 760,345"/></g><rect class="sf-chip" x="0" y="179.0" width="170" height="46" rx="10"/><text class="sf-app" data-src="voice" x="16" y="202">Discord</text><rect class="sf-chip" x="330" y="179.0" width="170" height="46" rx="10"/><rect class="sf-mark" x="340" y="190" width="5" height="24" rx="2.5"/><text class="sf-name" x="356" y="202">Voice</text><g class="sf-meter"><rect class="sf-mbar" x="468" y="192" width="4" height="20" rx="2"/><rect class="sf-mbar" x="475" y="192" width="4" height="20" rx="2"/><rect class="sf-mbar" x="482" y="192" width="4" height="20" rx="2"/></g></g>
+          <g class="sf-bus sf-k-music"><path class="sf-wire" d="M170,270 H330"/><path class="sf-flow" d="M170,270 H330"/><g class="sf-route is-off" data-route="music-hp"><path class="sf-wire" d="M500,262 C630.0,262 630.0,127 760,127"/><path class="sf-flow" d="M500,262 C630.0,262 630.0,127 760,127"/></g><g class="sf-route" data-route="music-live"><path class="sf-wire" d="M500,270 C630.0,270 630.0,239 760,239"/><path class="sf-flow" d="M500,270 C630.0,270 630.0,239 760,239"/></g><g class="sf-route is-off" data-route="music-vod"><path class="sf-wire" d="M500,278 C630.0,278 630.0,351 760,351"/><path class="sf-flow" d="M500,278 C630.0,278 630.0,351 760,351"/></g><rect class="sf-chip" x="0" y="247.0" width="170" height="46" rx="10"/><text class="sf-app" data-src="music" x="16" y="270">Spotify</text><rect class="sf-chip" x="330" y="247.0" width="170" height="46" rx="10"/><rect class="sf-mark" x="340" y="258" width="5" height="24" rx="2.5"/><text class="sf-name" x="356" y="270">Music</text><g class="sf-meter"><rect class="sf-mbar" x="468" y="260" width="4" height="20" rx="2"/><rect class="sf-mbar" x="475" y="260" width="4" height="20" rx="2"/><rect class="sf-mbar" x="482" y="260" width="4" height="20" rx="2"/></g></g>
+          <g class="sf-bus sf-k-alerts"><path class="sf-wire" d="M170,338 H330"/><path class="sf-flow" d="M170,338 H330"/><g class="sf-route" data-route="alerts-hp"><path class="sf-wire" d="M500,330 C630.0,330 630.0,133 760,133"/><path class="sf-flow" d="M500,330 C630.0,330 630.0,133 760,133"/></g><g class="sf-route" data-route="alerts-live"><path class="sf-wire" d="M500,338 C630.0,338 630.0,245 760,245"/><path class="sf-flow" d="M500,338 C630.0,338 630.0,245 760,245"/></g><g class="sf-route" data-route="alerts-vod"><path class="sf-wire" d="M500,346 C630.0,346 630.0,357 760,357"/><path class="sf-flow" d="M500,346 C630.0,346 630.0,357 760,357"/></g><rect class="sf-chip" x="0" y="315.0" width="170" height="46" rx="10"/><text class="sf-app" data-src="alerts" x="16" y="338">Streamer.bot</text><rect class="sf-chip" x="330" y="315.0" width="170" height="46" rx="10"/><rect class="sf-mark" x="340" y="326" width="5" height="24" rx="2.5"/><text class="sf-name" x="356" y="338">Alerts</text><g class="sf-meter"><rect class="sf-mbar" x="468" y="328" width="4" height="20" rx="2"/><rect class="sf-mbar" x="475" y="328" width="4" height="20" rx="2"/><rect class="sf-mbar" x="482" y="328" width="4" height="20" rx="2"/></g></g>
+          <g class="sf-bus sf-k-desktop"><path class="sf-wire" d="M170,406 H330"/><path class="sf-flow" d="M170,406 H330"/><g class="sf-route" data-route="desktop-hp"><path class="sf-wire" d="M500,398 C630.0,398 630.0,139 760,139"/><path class="sf-flow" d="M500,398 C630.0,398 630.0,139 760,139"/></g><g class="sf-route" data-route="desktop-live"><path class="sf-wire" d="M500,406 C630.0,406 630.0,251 760,251"/><path class="sf-flow" d="M500,406 C630.0,406 630.0,251 760,251"/></g><g class="sf-route" data-route="desktop-vod"><path class="sf-wire" d="M500,414 C630.0,414 630.0,363 760,363"/><path class="sf-flow" d="M500,414 C630.0,414 630.0,363 760,363"/></g><rect class="sf-chip" x="0" y="383.0" width="170" height="46" rx="10"/><text class="sf-app" data-src="desktop" x="16" y="406">Firefox</text><rect class="sf-chip" x="330" y="383.0" width="170" height="46" rx="10"/><rect class="sf-mark" x="340" y="394" width="5" height="24" rx="2.5"/><text class="sf-name" x="356" y="406">Desktop</text><g class="sf-meter"><rect class="sf-mbar" x="468" y="396" width="4" height="20" rx="2"/><rect class="sf-mbar" x="475" y="396" width="4" height="20" rx="2"/><rect class="sf-mbar" x="482" y="396" width="4" height="20" rx="2"/></g></g>
+          <g class="sf-out sf-o-hp"><rect class="sf-box" x="760" y="82" width="200" height="84" rx="12"/><rect class="sf-mark" x="772" y="100" width="5" height="48" rx="2.5"/><text class="sf-otitle" x="790" y="113">Your headphones</text><text class="sf-osub" x="790" y="138">What you hear</text></g>
+          <g class="sf-out sf-o-live"><rect class="sf-box" x="760" y="194" width="200" height="84" rx="12"/><rect class="sf-mark" x="772" y="212" width="5" height="48" rx="2.5"/><text class="sf-otitle" x="790" y="225">Live stream</text><text class="sf-osub" x="790" y="250">OBS track 1</text></g>
+          <g class="sf-out sf-o-vod"><rect class="sf-box" x="760" y="306" width="200" height="84" rx="12"/><rect class="sf-mark" x="772" y="324" width="5" height="48" rx="2.5"/><text class="sf-otitle" x="790" y="337">Twitch VOD</text><text class="sf-osub" x="790" y="362">OBS track 2</text></g>
+          </svg>
+          <svg class="sf-svg sf-narrow" viewBox="0 0 370 470" aria-hidden="true" focusable="false">
+          <text class="sf-head" x="0" y="16">Buses</text>
+          <text class="sf-head" x="220" y="16">Mixes</text>
+          <g class="sf-bus sf-k-mic"><g class="sf-route is-off" data-route="mic-hp"><path class="sf-wire" d="M140,54 C180.0,54 180.0,117 220,117"/><path class="sf-flow" d="M140,54 C180.0,54 180.0,117 220,117"/></g><g class="sf-route" data-route="mic-live"><path class="sf-wire" d="M140,62 C180.0,62 180.0,227 220,227"/><path class="sf-flow" d="M140,62 C180.0,62 180.0,227 220,227"/></g><g class="sf-route" data-route="mic-vod"><path class="sf-wire" d="M140,70 C180.0,70 180.0,337 220,337"/><path class="sf-flow" d="M140,70 C180.0,70 180.0,337 220,337"/></g><rect class="sf-chip" x="0" y="33.0" width="140" height="58" rx="10"/><rect class="sf-mark" x="10" y="46" width="5" height="32" rx="2.5"/><text class="sf-name" x="25" y="52">Mic</text><text class="sf-sub" data-src="mic" x="25" y="74">Your mic</text></g>
+          <g class="sf-bus sf-k-game"><g class="sf-route" data-route="game-hp"><path class="sf-wire" d="M140,126 C180.0,126 180.0,123 220,123"/><path class="sf-flow" d="M140,126 C180.0,126 180.0,123 220,123"/></g><g class="sf-route" data-route="game-live"><path class="sf-wire" d="M140,134 C180.0,134 180.0,233 220,233"/><path class="sf-flow" d="M140,134 C180.0,134 180.0,233 220,233"/></g><g class="sf-route" data-route="game-vod"><path class="sf-wire" d="M140,142 C180.0,142 180.0,343 220,343"/><path class="sf-flow" d="M140,142 C180.0,142 180.0,343 220,343"/></g><rect class="sf-chip" x="0" y="105.0" width="140" height="58" rx="10"/><rect class="sf-mark" x="10" y="118" width="5" height="32" rx="2.5"/><text class="sf-name" x="25" y="124">Game</text><text class="sf-sub" data-src="game" x="25" y="146">Steam game</text></g>
+          <g class="sf-bus sf-k-voice"><g class="sf-route" data-route="voice-hp"><path class="sf-wire" d="M140,198 C180.0,198 180.0,129 220,129"/><path class="sf-flow" d="M140,198 C180.0,198 180.0,129 220,129"/></g><g class="sf-route" data-route="voice-live"><path class="sf-wire" d="M140,206 C180.0,206 180.0,239 220,239"/><path class="sf-flow" d="M140,206 C180.0,206 180.0,239 220,239"/></g><g class="sf-route" data-route="voice-vod"><path class="sf-wire" d="M140,214 C180.0,214 180.0,349 220,349"/><path class="sf-flow" d="M140,214 C180.0,214 180.0,349 220,349"/></g><rect class="sf-chip" x="0" y="177.0" width="140" height="58" rx="10"/><rect class="sf-mark" x="10" y="190" width="5" height="32" rx="2.5"/><text class="sf-name" x="25" y="196">Voice</text><text class="sf-sub" data-src="voice" x="25" y="218">Discord</text></g>
+          <g class="sf-bus sf-k-music"><g class="sf-route is-off" data-route="music-hp"><path class="sf-wire" d="M140,270 C180.0,270 180.0,135 220,135"/><path class="sf-flow" d="M140,270 C180.0,270 180.0,135 220,135"/></g><g class="sf-route" data-route="music-live"><path class="sf-wire" d="M140,278 C180.0,278 180.0,245 220,245"/><path class="sf-flow" d="M140,278 C180.0,278 180.0,245 220,245"/></g><g class="sf-route is-off" data-route="music-vod"><path class="sf-wire" d="M140,286 C180.0,286 180.0,355 220,355"/><path class="sf-flow" d="M140,286 C180.0,286 180.0,355 220,355"/></g><rect class="sf-chip" x="0" y="249.0" width="140" height="58" rx="10"/><rect class="sf-mark" x="10" y="262" width="5" height="32" rx="2.5"/><text class="sf-name" x="25" y="268">Music</text><text class="sf-sub" data-src="music" x="25" y="290">Spotify</text></g>
+          <g class="sf-bus sf-k-alerts"><g class="sf-route" data-route="alerts-hp"><path class="sf-wire" d="M140,342 C180.0,342 180.0,141 220,141"/><path class="sf-flow" d="M140,342 C180.0,342 180.0,141 220,141"/></g><g class="sf-route" data-route="alerts-live"><path class="sf-wire" d="M140,350 C180.0,350 180.0,251 220,251"/><path class="sf-flow" d="M140,350 C180.0,350 180.0,251 220,251"/></g><g class="sf-route" data-route="alerts-vod"><path class="sf-wire" d="M140,358 C180.0,358 180.0,361 220,361"/><path class="sf-flow" d="M140,358 C180.0,358 180.0,361 220,361"/></g><rect class="sf-chip" x="0" y="321.0" width="140" height="58" rx="10"/><rect class="sf-mark" x="10" y="334" width="5" height="32" rx="2.5"/><text class="sf-name" x="25" y="340">Alerts</text><text class="sf-sub" data-src="alerts" x="25" y="362">Streamer.bot</text></g>
+          <g class="sf-bus sf-k-desktop"><g class="sf-route" data-route="desktop-hp"><path class="sf-wire" d="M140,414 C180.0,414 180.0,147 220,147"/><path class="sf-flow" d="M140,414 C180.0,414 180.0,147 220,147"/></g><g class="sf-route" data-route="desktop-live"><path class="sf-wire" d="M140,422 C180.0,422 180.0,257 220,257"/><path class="sf-flow" d="M140,422 C180.0,422 180.0,257 220,257"/></g><g class="sf-route" data-route="desktop-vod"><path class="sf-wire" d="M140,430 C180.0,430 180.0,367 220,367"/><path class="sf-flow" d="M140,430 C180.0,430 180.0,367 220,367"/></g><rect class="sf-chip" x="0" y="393.0" width="140" height="58" rx="10"/><rect class="sf-mark" x="10" y="406" width="5" height="32" rx="2.5"/><text class="sf-name" x="25" y="412">Desktop</text><text class="sf-sub" data-src="desktop" x="25" y="434">Firefox</text></g>
+          <g class="sf-out sf-o-hp"><rect class="sf-box" x="220" y="90" width="150" height="84" rx="12"/><rect class="sf-mark" x="230" y="108" width="5" height="48" rx="2.5"/><text class="sf-otitle" x="245" y="121">Headphones</text><text class="sf-osub" x="245" y="145">What you hear</text></g>
+          <g class="sf-out sf-o-live"><rect class="sf-box" x="220" y="200" width="150" height="84" rx="12"/><rect class="sf-mark" x="230" y="218" width="5" height="48" rx="2.5"/><text class="sf-otitle" x="245" y="231">Live stream</text><text class="sf-osub" x="245" y="255">OBS track 1</text></g>
+          <g class="sf-out sf-o-vod"><rect class="sf-box" x="220" y="310" width="150" height="84" rx="12"/><rect class="sf-mark" x="230" y="328" width="5" height="48" rx="2.5"/><text class="sf-otitle" x="245" y="341">Twitch VOD</text><text class="sf-osub" x="245" y="365">OBS track 2</text></g>
+          </svg>
+            <figcaption>
+              <ol class="sf-steps">
+                <li class="sf-step sf-c0">Apps land on their own buses. Each bus feeds the mixes you choose.</li>
+                <li class="sf-step sf-c1 sf-dot sf-k-mic"><strong>Mic</strong> goes to the live stream and the VOD, not back into your headphones.</li>
+                <li class="sf-step sf-c2 sf-dot sf-k-game"><strong>Game</strong> plays in your headphones, the live stream and the VOD.</li>
+                <li class="sf-step sf-c3 sf-dot sf-k-voice">Discord lands on <strong>Voice</strong> by itself, and the call reaches all three mixes.</li>
+                <li class="sf-step sf-c4 sf-dot sf-k-music"><strong>Music</strong> plays for live viewers only: not in your headphones, not in the Twitch VOD.</li>
+                <li class="sf-step sf-c5 sf-dot sf-k-alerts">Streamer.bot sounds land on <strong>Alerts</strong> and reach all three mixes.</li>
+                <li class="sf-step sf-c6 sf-dot sf-k-desktop"><strong>Desktop</strong> takes browsers and video players and sends them to all three mixes.</li>
+              </ol>
+              <p class="sf-live">Showing your changes from the demo at the top of the page. Press Reset there to go back to the defaults.</p>
+              <p class="sf-note">Default routing. Change any bus’s destinations and its Twitch VOD choice in the mixer.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <ol class="steps-3">
+          <li data-reveal>
+            <span class="step-num">01</span>
+            <h3>Apps find their bus</h3>
+            <p>Discord goes to Voice, Spotify to Music, Steam and Proton games to Game, Streamer.bot to Alerts. Every placement shows why it was made.</p>
+          </li>
+          <li data-reveal>
+            <span class="step-num">02</span>
+            <h3>Headphones, live stream and VOD</h3>
+            <p>Set headphone and stream destinations and levels per bus, then choose which buses stay in the Twitch VOD.</p>
+          </li>
+          <li data-reveal>
+            <span class="step-num">03</span>
+            <h3>Control your mixes</h3>
+            <p>Adjust buses with faders, meters, mute and solo. Save a mix as a scene and switch scenes while you stream. Rostrum manages the PipeWire routing behind those controls.</p>
+          </li>
+        </ol>
+        <div class="callout" data-reveal>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
           <p>
             Rostrum uses PipeWire and WirePlumber. Its AppImage was validated on Ubuntu 26.04 x86_64,
             not every Linux desktop. The virtual devices live in PipeWire, not in the app;
             applications can fall back to the system output when Rostrum quits or crashes.
           </p>
         </div>
-        <div class="compare">
-          <div>
-            <h3>A bus for each source</h3>
-            <p>Each source gets a named bus with meters and levels. Playback buses have Headphones and Stream faders, linked so they move together until you unlink them. No ports to connect by hand.</p>
-          </div>
-          <div>
-            <h3>Headphones, live stream and VOD</h3>
-            <p>Set headphone and stream destinations and levels per bus, then choose which buses stay in the Twitch VOD.</p>
-          </div>
-        </div>
       </div>
     </section>
 
     <section class="section section-alt" id="features" aria-labelledby="features-title">
       <div class="wrap">
-        <h2 id="features-title">Features</h2>
-        <p class="section-intro">Included in Rostrum 0.4.0.</p>
-        <ul class="features">
-          <li>
-            <h3>Six buses to start</h3>
-            <p>Mic, Game, Voice, Music, Alerts and Desktop, each with mute. Every playback bus gets solo plus a Headphones fader and a Stream fader, linked by default. Add more, up to twelve.</p>
-          </li>
-          <li>
-            <h3>Headphones and Stream mixes</h3>
-            <p>Send each bus to your headphones, the stream, or both, at its own level for each mix. Headphones Only removes Stream Mix sends; Stream Only removes headphone sends. Independent OBS captures can bypass these exclusions.</p>
-          </li>
-          <li>
-            <h3>Twitch VOD mix</h3>
-            <p>Keep music out of the saved VOD while it stays in the live stream. Each playback bus has an Include in Twitch VOD choice; Music is excluded by default.</p>
-          </li>
-          <li>
-            <h3>Separate OBS recording tracks</h3>
-            <p>Assign buses to tracks 3–6, review the proposed changes and undo them separately from stream setup. Tracks 1 and 2 keep the live and VOD mixes.</p>
-          </li>
-          <li>
-            <h3>OpenDeck controls</h3>
-            <p>Toggle the mic, mute a bus, switch scenes or use panic mute from a deck. Optional mic cues play in headphones. Install the bundled plugin from Settings → Integrations.</p>
-          </li>
-          <li>
-            <h3>Saved microphone and fallback</h3>
-            <p>The mic has its own bus with optional sidetone. If a saved mic disappears, the stream mic stays silent until it returns. No other mic replaces it unless you explicitly enable fallback.</p>
-          </li>
-          <li>
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Features</p>
+          <h2 id="features-title">Built for going live.</h2>
+          <p class="section-lede">Included in Rostrum 0.4.0.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-2" data-reveal>
+            <div class="viz viz-voice" aria-hidden="true">
+              <div class="wave-row"><span class="wave-label">Your mic</span><svg class="wave" viewBox="0 0 502 56" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="24.7" width="4" height="6.6" rx="1.5"/><rect x="6" y="25.0" width="4" height="5.9" rx="1.5"/><rect x="12" y="25.2" width="4" height="5.7" rx="1.5"/><rect x="18" y="22.3" width="4" height="11.3" rx="1.5"/><rect x="24" y="19.8" width="4" height="16.4" rx="1.5"/><rect x="30" y="18.3" width="4" height="19.4" rx="1.5"/><rect x="36" y="19.1" width="4" height="17.9" rx="1.5"/><rect x="42" y="14.5" width="4" height="27.1" rx="1.5"/><rect x="48" y="17.3" width="4" height="21.3" rx="1.5"/><rect x="54" y="11.0" width="4" height="34.0" rx="1.5"/><rect x="60" y="14.1" width="4" height="27.9" rx="1.5"/><rect x="66" y="13.4" width="4" height="29.1" rx="1.5"/><rect x="72" y="9.1" width="4" height="37.8" rx="1.5"/><rect x="78" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="84" y="11.3" width="4" height="33.4" rx="1.5"/><rect x="90" y="9.2" width="4" height="37.6" rx="1.5"/><rect x="96" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="102" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="108" y="3.2" width="4" height="49.7" rx="1.5"/><rect x="114" y="8.5" width="4" height="39.1" rx="1.5"/><rect x="120" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="126" y="12.1" width="4" height="31.8" rx="1.5"/><rect x="132" y="5.2" width="4" height="45.7" rx="1.5"/><rect x="138" y="13.4" width="4" height="29.1" rx="1.5"/><rect x="144" y="16.2" width="4" height="23.6" rx="1.5"/><rect x="150" y="15.8" width="4" height="24.4" rx="1.5"/><rect x="156" y="15.5" width="4" height="25.0" rx="1.5"/><rect x="162" y="17.1" width="4" height="21.8" rx="1.5"/><rect x="168" y="21.3" width="4" height="13.5" rx="1.5"/><rect x="174" y="25.2" width="4" height="5.6" rx="1.5"/><rect x="180" y="23.9" width="4" height="8.3" rx="1.5"/><rect x="186" y="24.7" width="4" height="6.5" rx="1.5"/><rect x="192" y="25.4" width="4" height="5.2" rx="1.5"/><rect x="198" y="24.6" width="4" height="6.8" rx="1.5"/><rect x="204" y="24.3" width="4" height="7.5" rx="1.5"/><rect x="210" y="22.7" width="4" height="10.7" rx="1.5"/><rect x="216" y="24.2" width="4" height="7.6" rx="1.5"/><rect x="222" y="23.4" width="4" height="9.3" rx="1.5"/><rect x="228" y="24.8" width="4" height="6.4" rx="1.5"/><rect x="234" y="15.5" width="4" height="25.0" rx="1.5"/><rect x="240" y="23.1" width="4" height="9.9" rx="1.5"/><rect x="246" y="24.9" width="4" height="6.2" rx="1.5"/><rect x="252" y="24.7" width="4" height="6.6" rx="1.5"/><rect x="258" y="24.0" width="4" height="7.9" rx="1.5"/><rect x="264" y="23.6" width="4" height="8.8" rx="1.5"/><rect x="270" y="16.1" width="4" height="23.8" rx="1.5"/><rect x="276" y="25.1" width="4" height="5.8" rx="1.5"/><rect x="282" y="24.3" width="4" height="7.4" rx="1.5"/><rect x="288" y="23.9" width="4" height="8.3" rx="1.5"/><rect x="294" y="13.4" width="4" height="29.2" rx="1.5"/><rect x="300" y="25.4" width="4" height="5.3" rx="1.5"/><rect x="306" y="24.2" width="4" height="7.5" rx="1.5"/><rect x="312" y="23.1" width="4" height="9.8" rx="1.5"/><rect x="318" y="13.4" width="4" height="29.1" rx="1.5"/><rect x="324" y="22.8" width="4" height="10.3" rx="1.5"/><rect x="330" y="9.9" width="4" height="36.2" rx="1.5"/><rect x="336" y="18.1" width="4" height="19.7" rx="1.5"/><rect x="342" y="12.4" width="4" height="31.3" rx="1.5"/><rect x="348" y="11.9" width="4" height="32.2" rx="1.5"/><rect x="354" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="360" y="5.6" width="4" height="44.8" rx="1.5"/><rect x="366" y="10.9" width="4" height="34.3" rx="1.5"/><rect x="372" y="6.3" width="4" height="43.4" rx="1.5"/><rect x="378" y="5.6" width="4" height="44.8" rx="1.5"/><rect x="384" y="5.1" width="4" height="45.7" rx="1.5"/><rect x="390" y="5.5" width="4" height="45.0" rx="1.5"/><rect x="396" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="402" y="2.2" width="4" height="51.5" rx="1.5"/><rect x="408" y="5.9" width="4" height="44.3" rx="1.5"/><rect x="414" y="2.7" width="4" height="50.6" rx="1.5"/><rect x="420" y="2.7" width="4" height="50.6" rx="1.5"/><rect x="426" y="4.7" width="4" height="46.6" rx="1.5"/><rect x="432" y="7.3" width="4" height="41.5" rx="1.5"/><rect x="438" y="2.5" width="4" height="50.9" rx="1.5"/><rect x="444" y="6.3" width="4" height="43.4" rx="1.5"/><rect x="450" y="14.6" width="4" height="26.8" rx="1.5"/><rect x="456" y="13.7" width="4" height="28.7" rx="1.5"/><rect x="462" y="16.0" width="4" height="24.0" rx="1.5"/><rect x="468" y="18.8" width="4" height="18.4" rx="1.5"/><rect x="474" y="19.6" width="4" height="16.8" rx="1.5"/><rect x="480" y="24.7" width="4" height="6.5" rx="1.5"/><rect x="486" y="23.7" width="4" height="8.5" rx="1.5"/><rect x="492" y="24.3" width="4" height="7.4" rx="1.5"/><rect x="498" y="22.8" width="4" height="10.4" rx="1.5"/></svg></div>
+              <div class="wave-row"><span class="wave-label">Studio Voice</span><svg class="wave clean" viewBox="0 0 502 56" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="6" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="12" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="18" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="24" y="24.3" width="4" height="7.3" rx="1.5"/><rect x="30" y="22.3" width="4" height="11.5" rx="1.5"/><rect x="36" y="22.2" width="4" height="11.5" rx="1.5"/><rect x="42" y="17.3" width="4" height="21.4" rx="1.5"/><rect x="48" y="20.0" width="4" height="16.0" rx="1.5"/><rect x="54" y="14.8" width="4" height="26.3" rx="1.5"/><rect x="60" y="17.8" width="4" height="20.4" rx="1.5"/><rect x="66" y="16.8" width="4" height="22.4" rx="1.5"/><rect x="72" y="11.9" width="4" height="32.3" rx="1.5"/><rect x="78" y="5.8" width="4" height="44.4" rx="1.5"/><rect x="84" y="14.9" width="4" height="26.1" rx="1.5"/><rect x="90" y="13.3" width="4" height="29.4" rx="1.5"/><rect x="96" y="7.5" width="4" height="41.0" rx="1.5"/><rect x="102" y="3.1" width="4" height="49.8" rx="1.5"/><rect x="108" y="8.7" width="4" height="38.7" rx="1.5"/><rect x="114" y="11.6" width="4" height="32.7" rx="1.5"/><rect x="120" y="4.8" width="4" height="46.4" rx="1.5"/><rect x="126" y="17.4" width="4" height="21.2" rx="1.5"/><rect x="132" y="8.8" width="4" height="38.3" rx="1.5"/><rect x="138" y="16.4" width="4" height="23.1" rx="1.5"/><rect x="144" y="19.1" width="4" height="17.9" rx="1.5"/><rect x="150" y="20.5" width="4" height="14.9" rx="1.5"/><rect x="156" y="20.7" width="4" height="14.6" rx="1.5"/><rect x="162" y="20.3" width="4" height="15.4" rx="1.5"/><rect x="168" y="25.5" width="4" height="5.1" rx="1.5"/><rect x="174" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="180" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="186" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="192" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="198" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="204" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="210" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="216" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="222" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="228" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="234" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="240" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="246" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="252" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="258" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="264" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="270" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="276" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="282" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="288" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="294" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="300" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="306" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="312" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="318" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="324" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="330" y="24.2" width="4" height="7.6" rx="1.5"/><rect x="336" y="23.7" width="4" height="8.6" rx="1.5"/><rect x="342" y="18.0" width="4" height="20.0" rx="1.5"/><rect x="348" y="15.0" width="4" height="25.9" rx="1.5"/><rect x="354" y="14.8" width="4" height="26.4" rx="1.5"/><rect x="360" y="10.0" width="4" height="35.9" rx="1.5"/><rect x="366" y="14.9" width="4" height="26.2" rx="1.5"/><rect x="372" y="9.3" width="4" height="37.5" rx="1.5"/><rect x="378" y="9.6" width="4" height="36.8" rx="1.5"/><rect x="384" y="9.1" width="4" height="37.9" rx="1.5"/><rect x="390" y="10.3" width="4" height="35.4" rx="1.5"/><rect x="396" y="4.6" width="4" height="46.8" rx="1.5"/><rect x="402" y="3.0" width="4" height="49.9" rx="1.5"/><rect x="408" y="9.8" width="4" height="36.4" rx="1.5"/><rect x="414" y="7.5" width="4" height="41.0" rx="1.5"/><rect x="420" y="16.2" width="4" height="23.6" rx="1.5"/><rect x="426" y="8.4" width="4" height="39.2" rx="1.5"/><rect x="432" y="10.1" width="4" height="35.7" rx="1.5"/><rect x="438" y="7.5" width="4" height="41.1" rx="1.5"/><rect x="444" y="11.0" width="4" height="33.9" rx="1.5"/><rect x="450" y="17.9" width="4" height="20.3" rx="1.5"/><rect x="456" y="18.5" width="4" height="18.9" rx="1.5"/><rect x="462" y="18.6" width="4" height="18.8" rx="1.5"/><rect x="468" y="24.2" width="4" height="7.6" rx="1.5"/><rect x="474" y="25.1" width="4" height="5.9" rx="1.5"/><rect x="480" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="486" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="492" y="27.0" width="4" height="2.0" rx="1.5"/><rect x="498" y="27.0" width="4" height="2.0" rx="1.5"/></svg></div>
+            </div>
             <h3>Studio Voice</h3>
             <p>Local mic filters: RNNoise reduces background noise, alongside a rumble filter, gate, EQ, de-esser, compressor and limiter. Pick a Natural, Studio or Noisy desk sound, or fine-tune under Advanced. Choose the stream and eligible recording apps, or only the stream, with per-app choices. Audio tools stay plain by default. Processing runs inside PipeWire.</p>
-          </li>
-          <li>
+            <a class="try" href="#demo" data-demo-page="voice" hidden>Try Studio Voice <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="viz viz-check" aria-hidden="true">
+              <span class="check-btn"><span class="rec"></span>Check Mic</span>
+              <span class="check-meter"><i></i></span>
+              <span class="check-ok">Good level</span>
+            </div>
             <h3>Check your stream mic</h3>
             <p>Check Mic records five seconds of Rostrum Mic, with its gain and Studio Voice, and plays it back in your headphones only. It reports the mic level before OBS; it does not verify audience audio.</p>
-          </li>
-          <li>
-            <h3>Apps find their bus</h3>
-            <p>Discord goes to Voice, Spotify to Music, Steam and Proton games to Game, Streamer.bot to Alerts. Every placement shows why it was made.</p>
-          </li>
-          <li>
-            <h3>Apps remember their bus</h3>
-            <p>Save an app’s bus with “Always” and it lands there again, including before Rostrum starts at your next login. If Easy Effects pulls an app away as it starts, Rostrum moves it back.</p>
-          </li>
-          <li>
-            <h3>Per-app volume and mute</h3>
-            <p>Turn one app down or mute it without touching the rest of its bus. Every app shows its own icon, in the mixer too.</p>
-          </li>
-          <li>
-            <h3>Balance and mono headphones</h3>
-            <p>Pan any playback bus left or right, and fold your headphones to mono if you listen with one ear.</p>
-          </li>
-          <li>
-            <h3>Scenes</h3>
-            <p>Recall every level, mute and destination at once. Changes save to the live scene by themselves. Start from presets like Gaming, Just Chatting or Podcast.</p>
-          </li>
-          <li>
+            <a class="try" href="#demo" data-demo-page="voice" hidden>Try Check Mic <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="viz viz-vod" aria-hidden="true">
+              <div class="vod-row"><span class="vod-name">Live stream</span><span class="chip c-game">Game</span><span class="chip c-voice">Voice</span><span class="chip c-music">Music</span><span class="chip c-alerts">Alerts</span></div>
+              <div class="vod-row"><span class="vod-name">Twitch VOD</span><span class="chip c-game">Game</span><span class="chip c-voice">Voice</span><span class="chip c-music is-out">Music</span><span class="chip c-alerts">Alerts</span></div>
+            </div>
+            <h3>Twitch VOD mix</h3>
+            <p>Keep music out of the saved VOD while it stays in the live stream. Each playback bus has an Include in Twitch VOD choice; Music is excluded by default.</p>
+            <a class="try" href="#demo" data-demo-page="mixer" hidden>Try it in the mixer <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="card span-2" data-reveal>
+            <div class="viz viz-obs" aria-hidden="true">
+              <div class="trk"><b>Track 1</b><span>Rostrum Stream Mix</span><span>Rostrum Mic</span></div>
+              <div class="trk"><b>Track 2</b><span>Rostrum VOD Mix</span><span>Rostrum Mic</span></div>
+              <div class="trk trk-opt"><b>Tracks 3–6</b><span>Buses you choose</span></div>
+            </div>
             <h3>OBS in one click</h3>
             <p>OBS captures Rostrum Stream Mix on track 1, Rostrum Mic on tracks 1 and 2, and Rostrum VOD Mix on track 2. Review the setup preview, including duplicate-capture mutes, and undo applied changes. Additional app or headphone captures can bypass exclusions.</p>
-          </li>
-          <li>
+            <a class="try" href="#demo" data-demo-page="obs" hidden>Try the OBS page <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="card span-2" data-reveal>
+            <div class="viz viz-scenes" aria-hidden="true">
+              <span class="scene-row">
+                <span class="scene is-on">Gaming</span>
+                <span class="scene">Just Chatting</span>
+                <span class="scene">Podcast</span>
+              </span>
+              <span class="scene-fade"><i></i></span>
+            </div>
+            <h3>Scenes</h3>
+            <p>Recall every level, mute and destination at once. Changes save to the live scene by themselves. Start from presets like Gaming, Just Chatting or Podcast.</p>
+            <a class="try" href="#demo" data-demo-page="scenes" hidden>Try scenes <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="card" data-reveal>
+            <div class="viz viz-ready" aria-hidden="true">
+              <span class="rd"><span>Controls</span><b class="ok">Verified</b></span>
+              <span class="rd"><span>Devices</span><b class="ok">Verified</b></span>
+              <span class="rd"><span>Routing</span><b class="ok">Verified</b></span>
+              <span class="rd"><span>OBS capture</span><b class="warn">Needs attention</b></span>
+            </div>
             <h3>Check stream readiness</h3>
             <p>Inspect effective controls, devices, channel links and OBS capture observations. Results distinguish Verified, Needs attention, Intentionally excluded/idle and Not verified. No settings are changed and no sound is played or recorded. It cannot guarantee recording or audience audio.</p>
-          </li>
-          <li>
-            <h3>Knows when you are live</h3>
-            <p>LIVE and REC badges follow OBS. A warning appears if you go live with your mic muted or nothing reaching the stream. OBS scenes can switch Rostrum scenes, and you are warned if OBS loses Rostrum after a PipeWire restart.</p>
-          </li>
-          <li>
-            <h3>Global hotkeys</h3>
-            <p>Mute the mic or the stream and switch scenes from anywhere. Bind push to talk, push to mute and a panic mute for mic and stream at once. If you press a key another action already uses, Rostrum asks before moving it.</p>
-          </li>
-          <li>
-            <h3>Command line and D-Bus</h3>
-            <p>Drive Rostrum from Stream Deck buttons, KDE Connect or scripts with the <code>rostrum</code> command or the session bus. There is no network listener.</p>
-          </li>
-          <li>
-            <h3>Auto-ducking and fades</h3>
-            <p>Optionally let your voice turn Music down while you speak, and fade between scenes instead of switching at once.</p>
-          </li>
-          <li>
-            <h3>Compact view</h3>
-            <p>A small mixer with your mic, scene, masters and a slim fader per bus (moving both mix levels together) that can stay on top of a game or OBS.</p>
-          </li>
-          <li>
-            <h3>Undo and backups</h3>
-            <p>Undo and redo level and bus edits. Deleted scenes wait 30 days in Recently Deleted, and one file backs up all your settings and scenes.</p>
-          </li>
-          <li>
-            <h3>Lives in the tray</h3>
-            <p>Mute, switch scenes or restart Rostrum from the tray. Choose whether closing or minimizing the window hides it there.</p>
-          </li>
+            <a class="try" href="#demo" data-demo-page="obs" hidden>Try readiness <span aria-hidden="true">↑</span></a>
+          </article>
+
+          <article class="card card-cli span-all" data-reveal>
+            <div class="cli-text">
+              <h3>Command line and D-Bus</h3>
+              <p>Drive Rostrum from Stream Deck buttons, KDE Connect or scripts with the <code>rostrum</code> command or the session bus. There is no network listener.</p>
+              <p>If Rostrum is not running, the list options read your saved scenes and the others start it first. The same controls are on the session bus as <code>dev.getrostrum.Rostrum1</code>.</p>
+              <p><a class="arrow-link" href="https://github.com/rostrum-audio/rostrum/blob/v0.4.0/data/dev.getrostrum.Rostrum1.xml">D-Bus interface <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="term" role="group" aria-label="Example rostrum commands">
+              <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre class="term-body" tabindex="0"><code><span class="ln"><span class="c">rostrum</span> <span class="f">--toggle-mic</span>           <span class="k"># also --mute-mic, --unmute-mic</span></span>
+<span class="ln"><span class="c">rostrum</span> <span class="f">--scene</span> <span class="s">"Just Chatting"</span></span>
+<span class="ln"><span class="c">rostrum</span> <span class="f">--action</span> panic_mute    <span class="k"># any id from --list-actions</span></span>
+<span class="ln"><span class="c">rostrum</span> <span class="f">--action</span> toggle_mic_filters</span>
+<span class="ln"><span class="c">rostrum</span> <span class="f">--set-volume</span> game=0.8  <span class="k"># both levels; game.phones or game.stream sets one</span></span>
+<span class="ln"><span class="c">rostrum</span> <span class="f">--list-scenes</span>          <span class="k"># also --list-actions, --list-buses</span></span></code></pre>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="list-head" data-reveal>And the rest of 0.4.0</h3>
+        <ul class="feature-list">
+          <li data-reveal><h4>Six buses to start</h4><p>Mic, Game, Voice, Music, Alerts and Desktop, each with mute. Every playback bus gets solo plus a Headphones fader and a Stream fader, linked by default. Add more, up to twelve.</p></li>
+          <li data-reveal><h4>Headphones and Stream mixes</h4><p>Send each bus to your headphones, the stream, or both, at its own level for each mix. Headphones Only removes Stream Mix sends; Stream Only removes headphone sends. Independent OBS captures can bypass these exclusions.</p></li>
+          <li data-reveal><h4>Separate OBS recording tracks</h4><p>Assign buses to tracks 3–6, review the proposed changes and undo them separately from stream setup. Tracks 1 and 2 keep the live and VOD mixes.</p></li>
+          <li data-reveal><h4>OpenDeck controls</h4><p>Toggle the mic, mute a bus, switch scenes or use panic mute from a deck. Optional mic cues play in headphones. Install the bundled plugin from Settings → Integrations.</p></li>
+          <li data-reveal><h4>Saved microphone and fallback</h4><p>The mic has its own bus with optional sidetone. If a saved mic disappears, the stream mic stays silent until it returns. No other mic replaces it unless you explicitly enable fallback.</p></li>
+          <li data-reveal><h4>Apps remember their bus</h4><p>Save an app’s bus with “Always” and it lands there again, including before Rostrum starts at your next login. If Easy Effects pulls an app away as it starts, Rostrum moves it back.</p></li>
+          <li data-reveal><h4>Per-app volume and mute</h4><p>Turn one app down or mute it without touching the rest of its bus. Every app shows its own icon, in the mixer too.</p></li>
+          <li data-reveal><h4>Balance and mono headphones</h4><p>Pan any playback bus left or right, and fold your headphones to mono if you listen with one ear.</p></li>
+          <li data-reveal><h4>Knows when you are live</h4><p>LIVE and REC badges follow OBS. A warning appears if you go live with your mic muted or nothing reaching the stream. OBS scenes can switch Rostrum scenes, and you are warned if OBS loses Rostrum after a PipeWire restart.</p></li>
+          <li data-reveal><h4>Global hotkeys</h4><p>Mute the mic or the stream and switch scenes from anywhere. Bind push to talk, push to mute and a panic mute for mic and stream at once. If you press a key another action already uses, Rostrum asks before moving it.</p></li>
+          <li data-reveal><h4>Auto-ducking and fades</h4><p>Optionally let your voice turn Music down while you speak, and fade between scenes instead of switching at once.</p></li>
+          <li data-reveal><h4>Compact view</h4><p>A small mixer with your mic, scene, masters and a slim fader per bus (moving both mix levels together) that can stay on top of a game or OBS.</p></li>
+          <li data-reveal><h4>Undo and backups</h4><p>Undo and redo level and bus edits. Deleted scenes wait 30 days in Recently Deleted, and one file backs up all your settings and scenes.</p></li>
+          <li data-reveal><h4>Lives in the tray</h4><p>Mute, switch scenes or restart Rostrum from the tray. Choose whether closing or minimizing the window hides it there.</p></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="screenshots" aria-labelledby="screenshots-title">
-      <div class="wrap">
-        <h2 id="screenshots-title">A closer look</h2>
-        <div class="gallery">
-          <figure class="shot">
-            <button class="zoom" type="button" popovertarget="view-wizard">
-              <span class="visually-hidden">Enlarge screenshot:</span>
-              <img src="images/wizard.png?v=20162a6c" width="1360" height="960"
-                   alt="First-time setup: a list of steps on the left, and a diagram of apps going to buses and buses going to your headphones and to OBS.">
-            </button>
-            <figcaption>First-time setup walks through headphones, mic, apps, startup, updates and OBS.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="zoom" type="button" popovertarget="view-apps">
-              <span class="visually-hidden">Enlarge screenshot:</span>
-              <img src="images/apps.png?v=3c568f76" width="1360" height="960"
-                   alt="The Apps page: the apps playing now, the bus each is on and why, and the saved rules.">
-            </button>
-            <figcaption>The Apps page shows what is playing, where it went and why.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="zoom" type="button" popovertarget="view-obs">
-              <span class="visually-hidden">Enlarge screenshot:</span>
-              <img src="images/obs.png?v=d9120701" width="1360" height="1100"
-                   alt="The Rostrum 0.3.0 OBS page in a private demo session with OBS closed: stream readiness, Set Up OBS, recording tracks 3 to 6 and OBS scene switching.">
-            </button>
-            <figcaption>With OBS closed, Set Up OBS edits its scene collection for the next start. Recording tracks 3–6 need OBS running with its WebSocket server; they have their own Review and Undo, and matching assignments do not verify recorded sound.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="zoom" type="button" popovertarget="view-settings">
-              <span class="visually-hidden">Enlarge screenshot:</span>
-              <img src="images/settings.png?v=6564255f" width="1360" height="960"
-                   alt="Rostrum 0.3.0 Settings on the Hotkeys tab: a search field, then the Mic shortcuts, each with clear and reset buttons.">
-            </button>
-            <figcaption>Settings groups startup, audio, hotkeys, integrations and application preferences. Hotkeys can be searched, and Rostrum asks before moving a key another action already uses.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button class="zoom" type="button" popovertarget="view-micfilters">
-              <span class="visually-hidden">Enlarge screenshot:</span>
-              <img src="images/micfilters.png?v=e48c77a8" width="1360" height="960"
-                   alt="The Studio Voice page: the on switch, the mic, the Natural, Studio and Noisy desk sounds, Check Your Mic, and which apps get the filtered mic.">
-            </button>
-            <figcaption>Studio Voice processes locally; Check Mic plays back the Rostrum Mic signal before OBS.</figcaption>
-          </figure>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Privacy and network access</p>
+          <h2 id="privacy-title">No telemetry. No accounts.</h2>
+          <p class="section-lede">
+            Rostrum has no telemetry or accounts and does not upload your audio. Studio Voice and the
+            mic check run locally without saving recordings. Optional update checks and AppImage downloads
+            contact the release servers; optional crash reports go to Sentry. OBS communication stays local.
+          </p>
+          <p><a class="arrow-link" href="privacy.html">More about privacy, including this website <span aria-hidden="true">→</span></a></p>
         </div>
+        <ul class="privacy-list">
+          <li data-reveal>
+            <strong>Optional checks and downloads</strong>
+            <span>Update checks contact getrostrum.dev and GitHub without cookies or a user ID. AppImages can automatically download and install checksum-verified updates, or wait for you to choose Install. Checks and automatic installation have separate switches in Settings → Application → Updates.</span>
+          </li>
+          <li data-reveal>
+            <strong>Crash reports are your call</strong>
+            <span>Official builds include optional crash reports to Sentry. By default Rostrum asks after a crash; you can inspect the report before sending, or choose Always or Never. No names, paths, device names or user IDs. Ordinary source builds omit crash reporting.</span>
+          </li>
+          <li data-reveal>
+            <strong>OBS stays on your computer</strong>
+            <span>Rostrum reads OBS status and capture settings over localhost. Stream setup and recording-track changes apply only when you choose them. Background following can be disabled in Settings → Integrations → OBS.</span>
+          </li>
+          <li data-reveal>
+            <strong>No network listener</strong>
+            <span>Remote control goes through the command line or the D-Bus session bus, never a port.</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="section section-alt" id="install" aria-labelledby="install-title">
       <div class="wrap">
-        <h2 id="install-title">Install</h2>
-        <div class="narrow">
-        <h3>Download the x86_64 AppImage</h3>
-        <p>
-          <a href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Rostrum 0.4.0 AppImage</a> ·
-          <a href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a> ·
-          <a href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0">Release notes</a>.
-          Save the AppImage and checksum file in the same folder, then run:
-        </p>
-<pre><code>sha256sum -c SHA256SUMS
-chmod +x Rostrum-0.4.0-x86_64.AppImage
-./Rostrum-0.4.0-x86_64.AppImage
-# If FUSE is unavailable:
-./Rostrum-0.4.0-x86_64.AppImage --appimage-extract-and-run</code></pre>
-        <p>
-          Fully quit an existing Rostrum through its tray/menu Quit first; closing the window can
-          leave it running. Builds share settings and a second launch can activate the old copy.
-          Follow first-time setup through Create Mix.
-        </p>
-        <h3>Tested environment and requirements</h3>
-        <p>
-          The AppImage was validated in clean <strong>Ubuntu 26.04 x86_64, glibc 2.43,
-          PipeWire 1.6.2 and WirePlumber 0.5.13</strong>, without host Qt/KDE/QML or development
-          packages. It requires glibc 2.43 or newer: Ubuntu 26.04 works; Debian 13 (2.41) and
-          Fedora 43 (2.42) do not. That binary floor does not establish support
-          for every newer distribution. Older glibc and other architectures are unsupported by
-          this artifact. A working audio session, desktop D-Bus, X11 or Wayland, graphics/font
-          libraries and FUSE for mounted launch are required. See the
-          <a href="https://github.com/rostrum-audio/rostrum/blob/v0.4.0/docs/releasing.md#what-gets-published">host runtime packages</a>.
-        </p>
-        <h3>Connect OBS</h3>
-        <p>
-          Open Rostrum’s OBS page and choose Set Up OBS, review the preview and apply the changes.
-          Set Up OBS adds a named Audio Output Capture, “Rostrum VOD Mix”, on track 2. It does not
-          use Desktop Audio 2. With OBS running, enable its local obs-websocket server if needed.
-          For manual setup, use Audio Output Capture (or the PipeWire capture plugin) for
-          <strong>Rostrum Stream Mix</strong> (<code>rostrum.stream.monitor</code> with PulseAudio capture)
-          on track 1, <strong>Rostrum VOD Mix</strong> (<code>rostrum.vod.monitor</code>) on track 2,
-          and Mic/Aux or one Audio Input Capture for <strong>Rostrum Mic</strong>
-          (<code>rostrum.mic</code>) on tracks 1 and 2.
-        </p>
-        <p>
-          Use one capture per output. Disable or mute duplicate desktop, headphone/default-monitor,
-          raw-mic and unassigned app captures: they can double audio or bypass Headphones Only exclusions.
-          Keep the intended captures assigned through Recording tracks.
-          A single Rostrum bus is not the Stream Mix. Run Check stream readiness, review OBS track
-          assignments and make a short recording; readiness cannot verify audience sound.
-          Readiness stays Needs attention until track 2 is selected and Rostrum VOD Mix is captured.
-          Desktop Audio stays off track 2; it would put Music back into the saved VOD.
-        </p>
-        <h4>Recording tracks</h4>
-        <p>
-          Select Advanced output mode and Standard recording in OBS first. Recording tracks
-          on Rostrum's OBS page has its own preview, backup and Undo, separate from Set Up OBS. Track 1 is the Stream Mix, track 2 is the VOD Mix, and tracks 3–6 capture
-          the chosen buses. Occupied tracks default to Keep OBS assignments; empty tracks suggest
-          3 Mic, 4 Game, 5 Voice and 6 Music. Review the changes before applying with streaming
-          and recording stopped.
-        </p>
-        <p>
-          Playback captures use <code>rostrum.&lt;bus&gt;.monitor</code>, including Headphones-only
-          buses without changing their stream destination. The mic recording track uses
-          <code>rostrum.mic</code> with filters off and <code>rostrum.filtered</code> with filters
-          on. After changing filters, review and apply again; reconnect checks assignments
-          without overwriting OBS edits. Mic mute silences the mic capture. A bus mute silences
-          that bus capture. Panic mute and master stream mute silence the Stream Mix and VOD Mix,
-          without silencing isolated playback bus captures. Matching tracks does not prove
-          that the recording sounds right.
-        </p>
-        <p>
-          Enable Launch at login in Settings → General → Startup. You can also choose whether
-          Rostrum starts hidden in the tray.
-        </p>
-        <h4>OpenDeck</h4>
-        <p>
-          Install and open OpenDeck once, then use Rostrum’s Settings → Integrations → OpenDeck →
-          Install to install the bundled plugin. Restart OpenDeck and drag an action onto a key:
-          Toggle mic, Panic mute, Switch scene, or Toggle bus mute. Python 3 is required.
-          OpenDeck owns the deck; Rostrum does not open it. For manual copy instructions, see the
-          <a href="https://github.com/rostrum-audio/rostrum/tree/v0.4.0#opendeck">OpenDeck setup guide</a>.
-        </p>
-        <p>OpenDeck mic cues provide optional headphone feedback, with per-key sound volume.</p>
-        <section id="vod" aria-labelledby="vod-title">
-          <h4 id="vod-title">Include in Twitch VOD</h4>
-          <p>
-            Track 1 is the live mix. Track 2 is the saved Twitch VOD. Music is off the VOD mix by default.
-            Game, Voice, Alerts, and Desktop are on. The mic has no checkbox; Rostrum Mic is on tracks 1 and 2.
-          </p>
-          <p>
-            A Headphones-only bus is in neither mix. Switching it back to Stream or Both keeps the checkbox as it was.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Source</th>
-                <th scope="col">Track 1 (Stream)</th>
-                <th scope="col">Track 2 (Twitch VOD)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Rostrum Mic</td>
-                <td>✓</td>
-                <td>✓</td>
-              </tr>
-              <tr>
-                <td>Rostrum Stream Mix</td>
-                <td>✓</td>
-                <td></td>
-              </tr>
-              <tr>
-                <td>Rostrum VOD Mix</td>
-                <td></td>
-                <td>✓</td>
-              </tr>
-              <tr>
-                <td>Desktop Audio</td>
-                <td>Off</td>
-                <td>Off</td>
-              </tr>
-            </tbody>
-          </table>
-          <p>
-            Check these settings in OBS:
-          </p>
-          <ul>
-            <li><strong>Settings → Stream:</strong> Service is Twitch.</li>
-            <li><strong>Settings → Output → Streaming:</strong> Twitch VOD Track is on and uses track 2. In Advanced output mode, Audio Track (the stream's own) must be another track, normally 1. In Simple output mode the setting appears only with Enable Custom Encoder Settings on. It shows only when the service is Twitch, and Enhanced Broadcasting ignores it.</li>
-            <li><strong>Advanced Audio Properties:</strong> Rostrum Mic on tracks 1 and 2, Rostrum Stream Mix on track 1, Rostrum VOD Mix on track 2, and Desktop Audio off both tracks.</li>
-          </ul>
-          <p>
-            Desktop Audio on track 2 puts Music back into the VOD. Leave Desktop Audio disabled or muted.
-            A local OBS recording uses its own track boxes. Track 2 in a recording is the VOD mix only if the recording is set to track 2.
-          </p>
-          <p>
-            To check: run a short Twitch stream with music playing. The live replay has the music; the saved VOD does not.
-          </p>
-        </section>
-        <h3>Build from source</h3>
-        <p>
-          <a href="https://github.com/rostrum-audio/rostrum#build-from-source">Source-build instructions</a>
-          cover Ubuntu, Fedora and Arch. Source minimums are PipeWire 1.4+, WirePlumber 0.5+,
-          Qt 6.5+ and KDE Frameworks 6.8+. These are not the AppImage’s validated compatibility
-          matrix. Source-build CI passes on Fedora and Arch do not validate this AppImage on those
-          systems.
-        </p>
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Install</p>
+          <h2 id="install-title">Get Rostrum 0.4.0</h2>
+          <p class="section-lede">One x86_64 AppImage. Check it, make it executable and run it.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="panel" data-reveal>
+            <h3>Download the x86_64 AppImage</h3>
+            <div class="dl-links">
+              <a class="btn btn-primary" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Rostrum 0.4.0 AppImage</a>
+              <a class="btn btn-ghost" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a>
+              <a class="btn btn-ghost" href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0">Release notes</a>
+            </div>
+            <p>Save the AppImage and checksum file in the same folder, then run:</p>
+            <div class="code">
+<pre data-copy tabindex="0"><code>sha256sum -c SHA256SUMS &amp;&amp;
+chmod +x Rostrum-0.4.0-x86_64.AppImage &amp;&amp;
+./Rostrum-0.4.0-x86_64.AppImage</code></pre>
+            </div>
+            <p>If FUSE is unavailable, run it this way instead:</p>
+            <div class="code">
+<pre data-copy tabindex="0"><code>./Rostrum-0.4.0-x86_64.AppImage --appimage-extract-and-run</code></pre>
+            </div>
+            <p class="muted">
+              Fully quit an existing Rostrum through its tray/menu Quit first; closing the window can
+              leave it running. Builds share settings and a second launch can activate the old copy.
+              Follow first-time setup through Create Mix.
+            </p>
+          </div>
+
+          <div class="panel" data-reveal>
+            <h3>Tested environment and requirements</h3>
+            <dl class="reqs">
+              <div><dt>Validated on</dt><dd>Ubuntu 26.04 x86_64</dd></div>
+              <div><dt>glibc</dt><dd>2.43 or newer</dd></div>
+              <div><dt>PipeWire</dt><dd>1.6.2 (tested)</dd></div>
+              <div><dt>WirePlumber</dt><dd>0.5.13 (tested)</dd></div>
+            </dl>
+            <p class="muted">
+              The AppImage was validated in clean <strong>Ubuntu 26.04 x86_64, glibc 2.43,
+              PipeWire 1.6.2 and WirePlumber 0.5.13</strong>, without host Qt/KDE/QML or development
+              packages. It requires glibc 2.43 or newer: Ubuntu 26.04 works; Debian 13 (2.41) and
+              Fedora 43 (2.42) do not. That binary floor does not establish support
+              for every newer distribution. Older glibc and other architectures are unsupported by
+              this artifact. A working audio session, desktop D-Bus, X11 or Wayland, graphics/font
+              libraries and FUSE for mounted launch are required. See the
+              <a href="https://github.com/rostrum-audio/rostrum/blob/v0.4.0/docs/releasing.md#what-gets-published">host runtime packages</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="guides" data-reveal>
+          <h3 class="list-head">Setup guides</h3>
+
+          <details>
+            <summary>Connect OBS</summary>
+            <div class="guide-body">
+              <p>
+                Open Rostrum’s OBS page and choose Set Up OBS, review the preview and apply the changes.
+                Set Up OBS adds a named Audio Output Capture, “Rostrum VOD Mix”, on track 2. It does not
+                use Desktop Audio 2. With OBS running, enable its local obs-websocket server if needed.
+                For manual setup, use Audio Output Capture (or the PipeWire capture plugin) for
+                <strong>Rostrum Stream Mix</strong> (<code>rostrum.stream.monitor</code> with PulseAudio capture)
+                on track 1, <strong>Rostrum VOD Mix</strong> (<code>rostrum.vod.monitor</code>) on track 2,
+                and Mic/Aux or one Audio Input Capture for <strong>Rostrum Mic</strong>
+                (<code>rostrum.mic</code>) on tracks 1 and 2.
+              </p>
+              <p>
+                Use one capture per output. Disable or mute duplicate desktop, headphone/default-monitor,
+                raw-mic and unassigned app captures: they can double audio or bypass Headphones Only exclusions.
+                Keep the intended captures assigned through Recording tracks.
+                A single Rostrum bus is not the Stream Mix. Run Check stream readiness, review OBS track
+                assignments and make a short recording; readiness cannot verify audience sound.
+                Readiness stays Needs attention until track 2 is selected and Rostrum VOD Mix is captured.
+                Desktop Audio stays off track 2; it would put Music back into the saved VOD.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Recording tracks</summary>
+            <div class="guide-body">
+              <p>
+                Select Advanced output mode and Standard recording in OBS first. Recording tracks
+                on Rostrum's OBS page has its own preview, backup and Undo, separate from Set Up OBS. Track 1 is the Stream Mix, track 2 is the VOD Mix, and tracks 3–6 capture
+                the chosen buses. Occupied tracks default to Keep OBS assignments; empty tracks suggest
+                3 Mic, 4 Game, 5 Voice and 6 Music. Review the changes before applying with streaming
+                and recording stopped.
+              </p>
+              <p>
+                Playback captures use <code>rostrum.&lt;bus&gt;.monitor</code>, including Headphones-only
+                buses without changing their stream destination. The mic recording track uses
+                <code>rostrum.mic</code> with filters off and <code>rostrum.filtered</code> with filters
+                on. After changing filters, review and apply again; reconnect checks assignments
+                without overwriting OBS edits. Mic mute silences the mic capture. A bus mute silences
+                that bus capture. Panic mute and master stream mute silence the Stream Mix and VOD Mix,
+                without silencing isolated playback bus captures. Matching tracks does not prove
+                that the recording sounds right.
+              </p>
+            </div>
+          </details>
+
+          <details id="vod">
+            <summary>Include in Twitch VOD</summary>
+            <div class="guide-body">
+              <p>
+                Track 1 is the live mix. Track 2 is the saved Twitch VOD. Music is off the VOD mix by default.
+                Game, Voice, Alerts, and Desktop are on. The mic has no checkbox; Rostrum Mic is on tracks 1 and 2.
+              </p>
+              <p>
+                A Headphones-only bus is in neither mix. Switching it back to Stream or Both keeps the checkbox as it was.
+              </p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="OBS tracks for the stream and the Twitch VOD">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Source</th>
+                      <th scope="col">Track 1 (Stream)</th>
+                      <th scope="col">Track 2 (Twitch VOD)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Rostrum Mic</td><td>✓</td><td>✓</td></tr>
+                    <tr><td>Rostrum Stream Mix</td><td>✓</td><td></td></tr>
+                    <tr><td>Rostrum VOD Mix</td><td></td><td>✓</td></tr>
+                    <tr><td>Desktop Audio</td><td>Off</td><td>Off</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Check these settings in OBS:</p>
+              <ul>
+                <li><strong>Settings → Stream:</strong> Service is Twitch.</li>
+                <li><strong>Settings → Output → Streaming:</strong> Twitch VOD Track is on and uses track 2. In Advanced output mode, Audio Track (the stream's own) must be another track, normally 1. In Simple output mode the setting appears only with Enable Custom Encoder Settings on. It shows only when the service is Twitch, and Enhanced Broadcasting ignores it.</li>
+                <li><strong>Advanced Audio Properties:</strong> Rostrum Mic on tracks 1 and 2, Rostrum Stream Mix on track 1, Rostrum VOD Mix on track 2, and Desktop Audio off both tracks.</li>
+              </ul>
+              <p>
+                Desktop Audio on track 2 puts Music back into the VOD. Leave Desktop Audio disabled or muted.
+                A local OBS recording uses its own track boxes. Track 2 in a recording is the VOD mix only if the recording is set to track 2.
+              </p>
+              <p>
+                To check: run a short Twitch stream with music playing. The live replay has the music; the saved VOD does not.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>OpenDeck</summary>
+            <div class="guide-body">
+              <p>
+                Install and open OpenDeck once, then use Rostrum’s Settings → Integrations → OpenDeck →
+                Install to install the bundled plugin. Restart OpenDeck and drag an action onto a key:
+                Toggle mic, Panic mute, Switch scene, or Toggle bus mute. Python 3 is required.
+                OpenDeck owns the deck; Rostrum does not open it. For manual copy instructions, see the
+                <a href="https://github.com/rostrum-audio/rostrum/tree/v0.4.0#opendeck">OpenDeck setup guide</a>.
+              </p>
+              <p>OpenDeck mic cues provide optional headphone feedback, with per-key sound volume.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Launch at login</summary>
+            <div class="guide-body">
+              <p>
+                Enable Launch at login in Settings → General → Startup. You can also choose whether
+                Rostrum starts hidden in the tray.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Build from source</summary>
+            <div class="guide-body">
+              <p>
+                <a href="https://github.com/rostrum-audio/rostrum#build-from-source">Source-build instructions</a>
+                cover Ubuntu, Fedora and Arch. Source minimums are PipeWire 1.4+, WirePlumber 0.5+,
+                Qt 6.5+ and KDE Frameworks 6.8+. These are not the AppImage’s validated compatibility
+                matrix. Source-build CI passes on Fedora and Arch do not validate this AppImage on those
+                systems.
+              </p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="section" id="privacy" aria-labelledby="privacy-title">
-      <div class="wrap">
-        <h2 id="privacy-title">Privacy and network access</h2>
-        <p class="section-intro">
-          Rostrum has no telemetry or accounts and does not upload your audio. Studio Voice and the
-          mic check run locally without saving recordings. Optional update checks and AppImage downloads
-          contact the release servers; optional crash reports go to Sentry. OBS communication stays local.
-        </p>
-        <ul class="privacy-list">
-          <li>
-            <strong>Optional checks and downloads</strong>
-            <span>Update checks contact getrostrum.dev and GitHub without cookies or a user ID. AppImages can automatically download and install checksum-verified updates, or wait for you to choose Install. Checks and automatic installation have separate switches in Settings → Application → Updates.</span>
-          </li>
-          <li>
-            <strong>Crash reports are your call</strong>
-            <span>Official builds include optional crash reports to Sentry. By default Rostrum asks after a crash; you can inspect the report before sending, or choose Always or Never. No names, paths, device names or user IDs. Ordinary source builds omit crash reporting.</span>
-          </li>
-          <li>
-            <strong>OBS stays on your computer</strong>
-            <span>Rostrum reads OBS status and capture settings over localhost. Stream setup and recording-track changes apply only when you choose them. Background following can be disabled in Settings → Integrations → OBS.</span>
-          </li>
-          <li>
-            <strong>No network listener</strong>
-            <span>Remote control goes through the command line or the D-Bus session bus, never a port.</span>
-          </li>
-        </ul>
-        <p><a href="privacy.html">More about privacy, including this website</a></p>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>FAQ</p>
+          <h2 id="faq-title">Before you download.</h2>
+          <p class="section-lede">Something missing? Ask in <a href="https://github.com/rostrum-audio/rostrum/discussions">GitHub Discussions</a>.</p>
+        </div>
+        <div class="guides faq-list" data-reveal>
+          <details>
+            <summary>Which Linux distributions does it run on?</summary>
+            <div class="guide-body">
+              <p>
+                The 0.4.0 AppImage is for x86_64 and needs glibc 2.43 or newer. It was validated on
+                Ubuntu 26.04; Debian 13 (glibc 2.41) and Fedora 43 (2.42) are below that floor.
+                <a href="https://github.com/rostrum-audio/rostrum#build-from-source">Source-build instructions</a>
+                cover Ubuntu, Fedora and Arch, with minimums of PipeWire 1.4+, WirePlumber 0.5+, Qt 6.5+
+                and KDE Frameworks 6.8+. See <a href="#install">Install</a> for the tested environment.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>What happens if Rostrum quits or crashes?</summary>
+            <div class="guide-body">
+              <p>
+                The virtual devices live in PipeWire, not in the app; applications can fall back to
+                the system output when Rostrum quits or crashes. After a crash, official builds ask by
+                default whether to send a crash report the next time Rostrum starts, and you can
+                inspect it first.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Does Rostrum record or upload my audio?</summary>
+            <div class="guide-body">
+              <p>
+                No. Rostrum mixes locally inside PipeWire; OBS or other recording apps handle any
+                recording or streaming you choose. Studio Voice runs on your computer too, and Check
+                Mic keeps its 5-second recording in memory only, never on disk.
+                <a href="privacy.html">Privacy details</a>.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Does Studio Voice add delay?</summary>
+            <div class="guide-body">
+              <p>
+                Noise removal adds 20 ms: one frame to collect the audio and one to finish cleaning it.
+                In 0.4.0 that went up from 10 ms, and Studio Voice no longer crackles in the headphones.
+                Studio Voice is optional.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I control it from a Stream Deck, hotkeys or scripts?</summary>
+            <div class="guide-body">
+              <p>
+                Yes. The bundled OpenDeck plugin (Settings → Integrations → OpenDeck) adds keys to toggle
+                the mic, mute a bus, switch scenes or panic mute. Global hotkeys work from anywhere,
+                and the <code>rostrum</code> command and the D-Bus session bus cover KDE Connect and scripts.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>How do updates work?</summary>
+            <div class="guide-body">
+              <p>
+                The AppImage checks once a day and can download and install checksum-verified updates,
+                or wait for you to choose Install. Checks and automatic installation have separate
+                switches in Settings → Application → Updates.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <div class="guide-body">
+              <p>Yes. Rostrum is free and open source under the Apache-2.0 license, with no accounts and no telemetry.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Where can I get help?</summary>
+            <div class="guide-body">
+              <p>
+                Ask in <a href="https://github.com/rostrum-audio/rostrum/discussions">GitHub Discussions</a>
+                or report a bug in <a href="https://github.com/rostrum-audio/rostrum/issues">Issues</a>.
+                <!--email_off-->For security problems, write to <a href="mailto:security@getrostrum.dev">security@getrostrum.dev</a>.<!--/email_off-->
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta stage" aria-labelledby="cta-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow g1"></span>
+        <span class="glow g2"></span>
+        <span class="grid"></span>
+      </div>
+      <div class="wrap cta-inner" data-reveal>
+        <img class="cta-mark" src="favicon.svg" alt="" width="72" height="72">
+        <h2 id="cta-title">Give every source its own fader.</h2>
+        <p>Free and open source, for Linux with PipeWire.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download 0.4.0 AppImage</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/rostrum-audio/rostrum">View on GitHub</a>
+        </div>
       </div>
     </section>
 
@@ -435,46 +702,14 @@ chmod +x Rostrum-0.4.0-x86_64.AppImage
         <span class="lightbox-close" aria-hidden="true">✕</span>
       </button>
     </div>
-    <div class="lightbox" id="view-wizard" popover>
-      <button type="button" popovertarget="view-wizard" popovertargetaction="hide">
-        <span class="visually-hidden">Close the enlarged screenshot</span>
-        <img src="images/wizard.png?v=20162a6c" width="1360" height="960" alt="">
-        <span class="lightbox-close" aria-hidden="true">✕</span>
-      </button>
-    </div>
-    <div class="lightbox" id="view-apps" popover>
-      <button type="button" popovertarget="view-apps" popovertargetaction="hide">
-        <span class="visually-hidden">Close the enlarged screenshot</span>
-        <img src="images/apps.png?v=3c568f76" width="1360" height="960" alt="">
-        <span class="lightbox-close" aria-hidden="true">✕</span>
-      </button>
-    </div>
-    <div class="lightbox" id="view-obs" popover>
-      <button type="button" popovertarget="view-obs" popovertargetaction="hide">
-        <span class="visually-hidden">Close the enlarged screenshot</span>
-        <img src="images/obs.png?v=d9120701" width="1360" height="1100" alt="">
-        <span class="lightbox-close" aria-hidden="true">✕</span>
-      </button>
-    </div>
-    <div class="lightbox" id="view-settings" popover>
-      <button type="button" popovertarget="view-settings" popovertargetaction="hide">
-        <span class="visually-hidden">Close the enlarged screenshot</span>
-        <img src="images/settings.png?v=6564255f" width="1360" height="960" alt="">
-        <span class="lightbox-close" aria-hidden="true">✕</span>
-      </button>
-    </div>
-    <div class="lightbox" id="view-micfilters" popover>
-      <button type="button" popovertarget="view-micfilters" popovertargetaction="hide">
-        <span class="visually-hidden">Close the enlarged screenshot</span>
-        <img src="images/micfilters.png?v=e48c77a8" width="1360" height="960" alt="">
-        <span class="lightbox-close" aria-hidden="true">✕</span>
-      </button>
-    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Rostrum is free software by <a href="https://github.com/rostrum-audio">Rostrum Audio</a>, licensed under <a href="https://github.com/rostrum-audio/rostrum/blob/main/LICENSE">Apache-2.0</a>.</p>
+  <footer class="site-footer stage">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Rostrum home"><img src="favicon.svg" alt="" width="24" height="24"><span>Rostrum</span></a>
+        <p>Rostrum is free software by <a href="https://github.com/rostrum-audio">Rostrum Audio</a>, licensed under <a href="https://github.com/rostrum-audio/rostrum/blob/main/LICENSE">Apache-2.0</a>.</p>
+      </div>
       <nav aria-label="Project links">
         <ul>
           <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
