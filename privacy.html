@@ -5,127 +5,184 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy: Rostrum</title>
   <meta name="description" content="Rostrum's optional network features and privacy choices, plus Cloudflare's request processing and network-error reporting for this website.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14151c" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0c10">
   <link rel="canonical" href="https://getrostrum.dev/privacy.html">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
+  <header class="site-header stage">
+    <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Rostrum home">
-        <img src="favicon.svg" alt="" width="32" height="32">
+        <img src="favicon.svg" alt="" width="28" height="28">
         <span>Rostrum</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <ul>
+          <li><a href="/#how">How it works</a></li>
           <li><a href="/#features">Features</a></li>
           <li><a href="/#install">Install</a></li>
+          <li><a href="/#faq">FAQ</a></li>
           <li><a href="privacy.html" aria-current="page">Privacy</a></li>
           <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
         </ul>
       </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <nav aria-label="Main">
+          <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#install">Install</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main id="main" class="page">
-    <div class="wrap narrow">
-      <h1>Privacy</h1>
-      <p>
-        Rostrum has no telemetry, accounts or usage tracking. Optional update checks contact
-        getrostrum.dev and GitHub; AppImage updates can also download a replacement executable.
-        Optional crash reports go to Sentry. These choices are offered during first-time setup
-        and can be changed in Settings → Application → Updates and Settings → Application → Privacy. Communication with OBS
-        is separate and stays on your computer over localhost.
-      </p>
-      <p>
-        This page is a summary. The full details, including the exact fields a crash report may
-        contain, are in
-        <a href="https://github.com/rostrum-audio/rostrum/blob/main/docs/privacy.md">docs/privacy.md</a>
-        in the source repository.
-      </p>
+  <main id="main">
+    <section class="page-hero stage" aria-labelledby="page-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow g1"></span>
+        <span class="glow g2"></span>
+        <span class="grid"></span>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Privacy</p>
+        <h1 id="page-title">Your mix stays yours.</h1>
+        <p class="page-lede">
+          Rostrum has no telemetry, accounts or usage tracking. Optional update checks contact
+          getrostrum.dev and GitHub; AppImage updates can also download a replacement executable.
+          Optional crash reports go to Sentry. These choices are offered during first-time setup
+          and can be changed in Settings → Application → Updates and Settings → Application → Privacy. Communication with OBS
+          is separate and stays on your computer over localhost.
+        </p>
+        <ul class="glance">
+          <li>No telemetry or accounts</li>
+          <li>Audio stays on your computer</li>
+          <li>Optional updates and crash reports</li>
+          <li>No network listener</li>
+        </ul>
+      </div>
+    </section>
 
-      <h2>Your audio</h2>
-      <ul>
-        <li>Rostrum does not upload your audio. It mixes locally inside PipeWire; OBS or other recording apps handle any recording or streaming you choose.</li>
-        <li>Studio Voice (the mic filters), noise removal included, also runs inside PipeWire on your computer. RNNoise's model is part of the plugin, and no audio, level or transcript is stored or sent.</li>
-        <li>Check Mic keeps its 5-second recording in memory only and never writes it to disk. Only your headphones play it back.</li>
-      </ul>
+    <div class="wrap doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#audio">Your audio</a></li>
+          <li><a href="#updates">Update checks and downloads</a></li>
+          <li><a href="#crash-reports">Crash reports</a></li>
+          <li><a href="#obs">OBS</a></li>
+          <li><a href="#listener">No network listener</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#questions">Questions</a></li>
+        </ol>
+      </nav>
 
-      <h2>Update checks and downloads</h2>
-      <ul>
-        <li>On by default, once a day: the first check runs 20 seconds after Rostrum starts, then at most every 24 hours while it runs.</li>
-        <li>It is a plain request for <code>https://getrostrum.dev/releases/latest.json</code>, which redirects to the file attached to the latest release on GitHub. So the check talks to getrostrum.dev and GitHub.</li>
-        <li>The request carries Rostrum's version in its User-Agent and nothing else about you: no cookies, no ID. Like any request, the servers see the IP address it comes from.</li>
-        <li>What happens next depends on how Rostrum was installed. The AppImage can download and replace itself after verifying the release checksum. A build from source shows a banner that links to what changed; rebuild it manually. Package installs are left to the package manager, and Flatpak installs do not check at all.</li>
-        <li>AppImage automatic installation is on by default when updates are enabled. Turn off automatic installation to wait for the Install action; turn off update checks to disable scheduled checks. Downloads come from GitHub and use the same no-cookie policy. Servers see the request’s IP address.</li>
-        <li>Use Settings → Application → Updates to change these separate choices. Check Now also makes a request when you choose it.</li>
-      </ul>
+      <article class="doc">
+        <p class="doc-note">
+          This page is a summary. The full details, including the exact fields a crash report may
+          contain, are in
+          <a href="https://github.com/rostrum-audio/rostrum/blob/main/docs/privacy.md">docs/privacy.md</a>
+          in the source repository.
+        </p>
 
-      <h2>Crash reports</h2>
-      <ul>
-        <li>Official builds include crash reporting. Ordinary source builds omit it and hide its settings; a custom build can explicitly enable it.</li>
-        <li>The default is to ask: the next time Rostrum starts after a crash, it offers to send the report, and <strong>Show the Report</strong> shows exactly what would be sent. You can also choose to always send, or never.</li>
-        <li>Reports go to <a href="https://sentry.io">Sentry</a> (US region). Rostrum copies a fixed list of fields out of the crash: where it crashed, the signal, and the versions of Rostrum, the system, Qt, KDE Frameworks, PipeWire and WirePlumber. Everything else is dropped.</li>
-        <li>No names, file paths, device names, host name or IDs. No memory contents are captured. The server sees your IP address when receiving a report; Rostrum asks Sentry not to store it or look up a location from it.</li>
-        <li>There is no ping on launch, no session tracking and no breadcrumbs.</li>
-      </ul>
+        <h2 id="audio">Your audio</h2>
+        <ul>
+          <li>Rostrum does not upload your audio. It mixes locally inside PipeWire; OBS or other recording apps handle any recording or streaming you choose.</li>
+          <li>Studio Voice (the mic filters), noise removal included, also runs inside PipeWire on your computer. RNNoise's model is part of the plugin, and no audio, level or transcript is stored or sent.</li>
+          <li>Check Mic keeps its 5-second recording in memory only and never writes it to disk. Only your headphones play it back.</li>
+        </ul>
 
-      <h2>OBS</h2>
-      <ul>
-        <li>Rostrum talks to OBS through obs-websocket on <code>127.0.0.1</code> only. That traffic never leaves your computer.</li>
-        <li>Stream setup and recording-track changes are applied only when you choose them. Recording tracks has its own Review, Apply and Undo controls.</li>
-        <li>While OBS runs, Rostrum can follow it to show LIVE and REC badges, go-live warnings and scene mapping. Background following reads OBS status and capture settings. Rostrum saves your scene mappings, recording-track assignments and local backups and Undo records on your computer. Turn background following off in Settings → Integrations → OBS to connect only while the OBS page is open. Readiness also reads capture configuration; it does not change settings or test audience audio.</li>
-      </ul>
+        <h2 id="updates">Update checks and downloads</h2>
+        <ul>
+          <li>On by default, once a day: the first check runs 20 seconds after Rostrum starts, then at most every 24 hours while it runs.</li>
+          <li>It is a plain request for <code>https://getrostrum.dev/releases/latest.json</code>, which redirects to the file attached to the latest release on GitHub. So the check talks to getrostrum.dev and GitHub.</li>
+          <li>The request carries Rostrum's version in its User-Agent and nothing else about you: no cookies, no ID. Like any request, the servers see the IP address it comes from.</li>
+          <li>What happens next depends on how Rostrum was installed. The AppImage can download and replace itself after verifying the release checksum. A build from source shows a banner that links to what changed; rebuild it manually. Package installs are left to the package manager, and Flatpak installs do not check at all.</li>
+          <li>AppImage automatic installation is on by default when updates are enabled. Turn off automatic installation to wait for the Install action; turn off update checks to disable scheduled checks. Downloads come from GitHub and use the same no-cookie policy. Servers see the request’s IP address.</li>
+          <li>Use Settings → Application → Updates to change these separate choices. Check Now also makes a request when you choose it.</li>
+        </ul>
 
-      <h2>No network listener</h2>
-      <p>
-        Rostrum accepts no incoming network connections. The <code>rostrum</code> command and the D-Bus interface on
-        your session bus are the only ways to control it from outside the window.
-      </p>
+        <h2 id="crash-reports">Crash reports</h2>
+        <ul>
+          <li>Official builds include crash reporting. Ordinary source builds omit it and hide its settings; a custom build can explicitly enable it.</li>
+          <li>The default is to ask: the next time Rostrum starts after a crash, it offers to send the report, and <strong>Show the Report</strong> shows exactly what would be sent. You can also choose to always send, or never.</li>
+          <li>Reports go to <a href="https://sentry.io">Sentry</a> (US region). Rostrum copies a fixed list of fields out of the crash: where it crashed, the signal, and the versions of Rostrum, the system, Qt, KDE Frameworks, PipeWire and WirePlumber. Everything else is dropped.</li>
+          <li>No names, file paths, device names, host name or IDs. No memory contents are captured. The server sees your IP address when receiving a report; Rostrum asks Sentry not to store it or look up a location from it.</li>
+          <li>There is no ping on launch, no session tracking and no breadcrumbs.</li>
+        </ul>
 
-      <h2>This website</h2>
-      <p>
-        getrostrum.dev is a set of static files hosted on Cloudflare Pages. The authored pages have
-        no JavaScript or tracking code and set no application cookies. Fonts, styles and images
-        are self-hosted. Cloudflare processes request information to serve and protect the site
-        and provides operational request statistics.
-      </p>
-      <p>
-        Cloudflare Web Analytics injection for this zone is turned off (November 11, 2026).
-        Earlier, custom-domain pages received an injected analytics script tag that the site's
-        Content Security Policy blocked. The authored source files still contain no JavaScript.
-      </p>
-      <p>
-        Cloudflare also sends
-        <a href="https://developers.cloudflare.com/network-error-logging/">Network Error Logging</a>
-        headers. Supporting browsers can report failed requests without JavaScript. The headers
-        checked on October 26, 2026 disabled successful-request reporting. Turning off Web
-        Analytics does not disable NEL or Cloudflare's processing of website requests.
-      </p>
+        <h2 id="obs">OBS</h2>
+        <ul>
+          <li>Rostrum talks to OBS through obs-websocket on <code>127.0.0.1</code> only. That traffic never leaves your computer.</li>
+          <li>Stream setup and recording-track changes are applied only when you choose them. Recording tracks has its own Review, Apply and Undo controls.</li>
+          <li>While OBS runs, Rostrum can follow it to show LIVE and REC badges, go-live warnings and scene mapping. Background following reads OBS status and capture settings. Rostrum saves your scene mappings, recording-track assignments and local backups and Undo records on your computer. Turn background following off in Settings → Integrations → OBS to connect only while the OBS page is open. Readiness also reads capture configuration; it does not change settings or test audience audio.</li>
+        </ul>
 
-      <h2>Questions</h2>
-      <p>
-        <!--email_off-->Write to <a href="mailto:hello@getrostrum.dev">hello@getrostrum.dev</a>. For security
-        problems, write to <a href="mailto:security@getrostrum.dev">security@getrostrum.dev</a>.<!--/email_off-->
-      </p>
+        <h2 id="listener">No network listener</h2>
+        <p>
+          Rostrum accepts no incoming network connections. The <code>rostrum</code> command and the D-Bus interface on
+          your session bus are the only ways to control it from outside the window.
+        </p>
+
+        <h2 id="website">This website</h2>
+        <p>
+          getrostrum.dev is a set of static files hosted on Cloudflare Pages. It has no tracking code
+          and sets no application cookies. The home page loads two self-hosted scripts: one runs the
+          interactive demo with sample data, and one adds copy and pause buttons and scroll effects.
+          They make no network requests, store nothing in your browser and never use your microphone
+          or speakers. The other pages have no JavaScript. Fonts, styles and images are self-hosted.
+          Cloudflare processes request information to serve and protect the site and provides
+          operational request statistics.
+        </p>
+        <p>
+          Cloudflare Web Analytics injection for this zone is turned off (November 11, 2026).
+          Earlier, custom-domain pages received an injected analytics script tag that the site's
+          Content Security Policy blocked. The policy allows scripts only from getrostrum.dev itself.
+        </p>
+        <p>
+          Cloudflare also sends
+          <a href="https://developers.cloudflare.com/network-error-logging/">Network Error Logging</a>
+          headers. Supporting browsers can report failed requests without JavaScript. The headers
+          checked on October 26, 2026 disabled successful-request reporting. Turning off Web
+          Analytics does not disable NEL or Cloudflare's processing of website requests.
+        </p>
+
+        <h2 id="questions">Questions</h2>
+        <p>
+          <!--email_off-->Write to <a href="mailto:hello@getrostrum.dev">hello@getrostrum.dev</a>. For security
+          problems, write to <a href="mailto:security@getrostrum.dev">security@getrostrum.dev</a>.<!--/email_off-->
+        </p>
+      </article>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Rostrum is free software by <a href="https://github.com/rostrum-audio">Rostrum Audio</a>, licensed under <a href="https://github.com/rostrum-audio/rostrum/blob/main/LICENSE">Apache-2.0</a>.</p>
+  <footer class="site-footer stage">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Rostrum home"><img src="favicon.svg" alt="" width="24" height="24"><span>Rostrum</span></a>
+        <p>Rostrum is free software by <a href="https://github.com/rostrum-audio">Rostrum Audio</a>, licensed under <a href="https://github.com/rostrum-audio/rostrum/blob/main/LICENSE">Apache-2.0</a>.</p>
+      </div>
       <nav aria-label="Project links">
         <ul>
           <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
           <li><a href="https://github.com/rostrum-audio/rostrum/discussions">Discussions</a></li>
           <li><a href="https://github.com/rostrum-audio/rostrum/wiki">Wiki</a></li>
           <li><a href="https://github.com/rostrum-audio/rostrum/issues">Issues</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
           <li><!--email_off--><a href="mailto:hello@getrostrum.dev">hello@getrostrum.dev</a><!--/email_off--></li>
         </ul>
       </nav>

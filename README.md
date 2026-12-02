@@ -1,8 +1,10 @@
 # getrostrum.dev
 
 The website for [Rostrum](https://github.com/rostrum-audio/rostrum), a stream mix console for
-Linux. It is plain hand-written HTML and one stylesheet: no framework, no build step, no
-authored JavaScript or tracking code, with self-hosted styles and images. Cloudflare
+Linux. It is plain hand-written HTML and CSS with a little JavaScript: no framework, no build
+step and no tracking code. The home page's two scripts run the interactive demo (sample data,
+no network or storage) and add copy and pause buttons and scroll effects; the other pages have none.
+Scripts, styles, fonts and images are self-hosted. Cloudflare
 processes serving/security requests; deployed responses also advertise Network Error
 Logging. Web Analytics (RUM) injection is turned off for this zone (2026-11-11). See
 [privacy.html](privacy.html) for these distinctions.
@@ -16,8 +18,12 @@ Bugs and feature requests for the app go to the
 | --- | --- |
 | `index.html` | Landing page |
 | `privacy.html` | Privacy summary, linking to the app's full `docs/privacy.md` |
-| `404.html` | Not found page (Cloudflare Pages serves it automatically) |
-| `style.css` | The only stylesheet; light and dark follow `prefers-color-scheme` |
+| `404.html` | Not found page (Cloudflare Pages serves it automatically); uses root-absolute paths |
+| `style.css` | Shared stylesheet; light and dark follow `prefers-color-scheme`, while the header, hero, closing band and footer stay dark |
+| `signal-flow.css` | The home page's signal-flow diagram |
+| `demo.js`, `demo.css` | The home page's interactive demo: an HTML copy of the app window with sample apps and simulated levels. No network, storage, microphone or speakers |
+| `site.js` | Home page only: scroll reveals, copy buttons, pause buttons for the looping animations, opening a linked folded guide (such as `#vod`), and closing the small-screen menu. The page works without it |
+| `fonts/` | Geist and Geist Mono variable fonts, SIL Open Font License 1.1 (license files alongside) |
 | `images/` | Logo lockups, release screenshots and the social preview |
 | `favicon.svg`, `apple-touch-icon.png` | Icons |
 | `_redirects` | Cloudflare Pages redirects, including the updater feed (below) |
@@ -82,17 +88,24 @@ source-build minimums separate from the tested AppImage environment. OBS capture
 Stream Mix, VOD Mix and Rostrum Mic separately. Recording tracks 3–6 are optional;
 readiness and matching assignments do not verify recorded sound.
 
-The six app screenshots are 0.3.0 captures from the release commit's source build, taken
+The app screenshots in `images/` are 0.3.0 captures from the release commit's source build, taken
 with the app repository's isolated screenshot harness (`tools/ci/apps-screenshot.py --docs`):
 private PipeWire, WirePlumber and D-Bus, offscreen. Devices and app names are demo fixtures.
 OBS is closed in the OBS page shot, so recording tracks show as unavailable. Never capture the
-user’s live session. Replace
+user’s live session. The home page shows only `mixer.png`, as the demo's no-JavaScript
+fallback; the other screenshots stay for existing links. Replace
 the image URL’s `?v=` value with the new image’s SHA-256 prefix when updating a
 screenshot, and update its dimensions, alt text and caption. Preserve CSP and static assets.
 Keep everything self-hosted: the
-Content-Security-Policy in `_headers` only allows styles and images from this site, so inline
-`style` attributes, scripts and external resources will not load. Feature and privacy wording
-follows the app's `README.md` and `docs/privacy.md`; update them together.
+Content-Security-Policy in `_headers` only allows scripts, styles, fonts and images from this
+site, so inline `style` attributes, inline scripts and external resources will not load (scripts
+can still set styles through `element.style`). Feature and privacy wording follows the app's
+`README.md` and `docs/privacy.md`; update them together.
+
+The demo follows the app: bus colours, default destinations, page layout and result strings
+such as Check Mic's. Update `demo.js` when those change in the app. The demo also drives the
+signal-flow figure through its `data-route` and `data-src` attributes, so keep them when
+editing the figure.
 
 ## License
 
