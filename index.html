@@ -11,11 +11,11 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=42bcf109">
+  <link rel="stylesheet" href="style.css?v=fb0c08be">
   <link rel="stylesheet" href="signal-flow.css?v=5a2e1c54">
   <link rel="stylesheet" href="demo.css?v=2f475a69">
   <script src="site.js?v=cd1011d9" defer></script>
-  <script src="demo.js?v=d5a02071" defer></script>
+  <script src="demo.js?v=84682adb" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rostrum">
   <meta property="og:title" content="Rostrum: a stream mix console for Linux">
@@ -333,7 +333,7 @@
               <h3>Command line and D-Bus</h3>
               <p>Drive Rostrum from Stream Deck buttons, KDE Connect or scripts with the <code>rostrum</code> command or the session bus. There is no network listener.</p>
               <p>If Rostrum is not running, the list options read your saved scenes and the others start it first. The same controls are on the session bus as <code>dev.getrostrum.Rostrum1</code>.</p>
-              <p><a class="arrow-link" href="https://github.com/rostrum-audio/rostrum/blob/v0.4.0/data/dev.getrostrum.Rostrum1.xml">D-Bus interface <span aria-hidden="true">→</span></a></p>
+              <p><a class="arrow-link" href="https://github.com/rostrum-audio/rostrum/blob/v0.5.0/data/dev.getrostrum.Rostrum1.xml">D-Bus interface <span aria-hidden="true">→</span></a></p>
             </div>
             <div class="term" role="group" aria-label="Example rostrum commands">
               <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
@@ -352,7 +352,7 @@
           <li data-reveal><h4>Six buses to start</h4><p>Mic, Game, Voice, Music, Alerts and Desktop, each with mute. Every playback bus gets solo plus a Headphones fader and a Stream fader, linked by default. Add more, up to twelve.</p></li>
           <li data-reveal><h4>Headphones and Stream mixes</h4><p>Send each bus to your headphones, the stream, or both, at its own level for each mix. Headphones Only removes Stream Mix sends; Stream Only removes headphone sends. Independent OBS captures can bypass these exclusions.</p></li>
           <li data-reveal><h4>Separate OBS recording tracks</h4><p>Assign buses to tracks 3–6, review the proposed changes and undo them separately from stream setup. Tracks 1 and 2 keep the live and VOD mixes.</p></li>
-          <li data-reveal><h4>OpenDeck controls</h4><p>Toggle the mic, mute a bus, switch scenes or use panic mute from a deck. Optional mic cues play in headphones. Install the bundled plugin from Settings → Integrations.</p></li>
+          <li data-reveal><h4>OpenDeck controls</h4><p>Toggle mic, Panic mute, Switch scene, Toggle bus mute, Volume down, Volume up, Studio Voice or Push to talk from a deck. Optional mic cues play in headphones. Install the bundled plugin from Settings → Integrations.</p></li>
           <li data-reveal><h4>Saved microphone and fallback</h4><p>The mic has its own bus with optional sidetone. If a saved mic disappears, the stream mic stays silent until it returns. No other mic replaces it unless you explicitly enable fallback.</p></li>
           <li data-reveal><h4>Apps remember their bus</h4><p>Save an app’s bus with “Always” and it lands there again, including before Rostrum starts at your next login. If Easy Effects pulls an app away as it starts, Rostrum moves it back.</p></li>
           <li data-reveal><h4>Per-app volume and mute</h4><p>Turn one app down or mute it without touching the rest of its bus. Every app shows its own icon, in the mixer too.</p></li>
@@ -555,9 +555,10 @@ chmod +x Rostrum-0.5.0-x86_64.AppImage &amp;&amp;
               <p>
                 Install and open OpenDeck once, then use Rostrum’s Settings → Integrations → OpenDeck →
                 Install to install the bundled plugin. Restart OpenDeck and drag an action onto a key:
-                Toggle mic, Panic mute, Switch scene, or Toggle bus mute. Python 3 is required.
+                Toggle mic, Panic mute, Switch scene, Toggle bus mute, Volume down, Volume up, Studio Voice
+                or Push to talk. Python 3 is required.
                 OpenDeck owns the deck; Rostrum does not open it. For manual copy instructions, see the
-                <a href="https://github.com/rostrum-audio/rostrum/tree/v0.4.0#opendeck">OpenDeck setup guide</a>.
+                <a href="https://github.com/rostrum-audio/rostrum/tree/v0.5.0#opendeck">OpenDeck setup guide</a>.
               </p>
               <p>OpenDeck mic cues provide optional headphone feedback, with per-key sound volume.</p>
             </div>
@@ -645,8 +646,9 @@ chmod +x Rostrum-0.5.0-x86_64.AppImage &amp;&amp;
             <summary>Can I control it from a Stream Deck, hotkeys or scripts?</summary>
             <div class="guide-body">
               <p>
-                Yes. The bundled OpenDeck plugin (Settings → Integrations → OpenDeck) adds keys to toggle
-                the mic, mute a bus, switch scenes or panic mute. Global hotkeys work from anywhere,
+                Yes. The bundled OpenDeck plugin (Settings → Integrations → OpenDeck) adds keys for
+                Toggle mic, Panic mute, Switch scene, Toggle bus mute, Volume down, Volume up, Studio Voice
+                or Push to talk. Global hotkeys work from anywhere,
                 and the <code>rostrum</code> command and the D-Bus session bus cover KDE Connect and scripts.
               </p>
             </div>
