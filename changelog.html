@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog: Rostrum</title>
+  <meta name="description" content="What changed in each Rostrum release, newest first: Chat Mic, OpenDeck, Studio Voice, D-Bus control and fixes.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0c10">
+  <link rel="canonical" href="https://getrostrum.dev/changelog">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=42bcf109">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header stage">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Rostrum home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>Rostrum</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#install">Install</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="/download">Download</a>
+      <details class="nav-menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <nav aria-label="Main">
+          <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#install">Install</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero stage" aria-labelledby="page-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="glow g1"></span>
+        <span class="glow g2"></span>
+        <span class="grid"></span>
+      </div>
+      <div class="wrap">
+        <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Changelog</p>
+        <h1 id="page-title">What changed.</h1>
+        <p class="page-lede">
+          Newest release first. Dates are in New York time. Downloads and shorter release notes
+          live on
+          <a href="https://github.com/rostrum-audio/rostrum/releases">GitHub Releases</a>.
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap doc-layout">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#v0-5-0">0.5.0</a></li>
+          <li><a href="#v0-4-0">0.4.0</a></li>
+          <li><a href="#v0-3-0">0.3.0</a></li>
+          <li><a href="#v0-2-0">0.2.0</a></li>
+          <li><a href="#v0-1-0">0.1.0</a></li>
+        </ol>
+      </nav>
+
+      <article class="doc">
+        <p class="doc-note">
+          This page follows
+          <a href="https://github.com/rostrum-audio/rostrum/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+          in the app repository. Update it when a release ships.
+        </p>
+
+        <h2 id="v0-5-0">
+          <a href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.5.0">0.5.0</a>
+          <span class="changelog-date">2026-12-04</span>
+        </h2>
+
+        <h3>Added</h3>
+        <ul>
+          <li>Tick <strong>Voice chat</strong> on a playback bus so Discord and games hear that bus through <strong>Rostrum Chat Mic</strong> (your filtered mic plus those clips). The bus gets a Voice chat fader and mute; Mute Mic silences your voice but not the clips; Panic mute silences both.</li>
+          <li>Java apps are identified by the program they run (including Flatpak host processes), so RuneLite inside Bolt goes on Game instead of a generic Java name.</li>
+          <li>OpenDeck plugin actions: Volume down and Volume up (with Side and Step; repeat while held), Studio Voice, and Push to talk. Toggle bus mute can take a bus off the stream or off your headphones only. Every action except Push to talk works inside an OpenDeck Multi Action.</li>
+          <li>D-Bus and the command line can step one mix, read both Headphones and Stream levels, take a bus off one side, list voice-chat rows, and report whether Chat Mic is active.</li>
+          <li>D-Bus signals <code>BusLevelsChanged</code> and <code>BusChatChanged</code> send those list rows when one changes, at most once every 50&nbsp;ms each, so motor faders and key lights can follow Rostrum without polling.</li>
+          <li>OpenDeck plugin 1.6.0 follows those signals, so volume and bus keys show a level or mute changed elsewhere straight away instead of within a second. With an older Rostrum it reads the lists every second, as before.</li>
+          <li>D-Bus property <code>MicDeviceMuted</code> is true while the mic Rostrum captures is muted outside Rostrum, in another mixer or with the desktop's mic-mute key, so a mute light can show that the stream does not hear the mic. <code>MicMuted</code> stays Rostrum's own mute.</li>
+          <li>A control API reference and this changelog in the app repository.</li>
+        </ul>
+
+        <h3>Fixed</h3>
+        <ul>
+          <li><code>rostrum --no-start</code> with no other option exits with status 0 when Rostrum is running, instead of 2.</li>
+          <li>Settings no longer offers to replace a newer OpenDeck plugin with Rostrum's older one. It shows Installed (newer) and leaves the plugin alone.</li>
+          <li>The OpenDeck update notice comes back if, after you updated the plugin, an older Rostrum put its own plugin back.</li>
+          <li>A quit started by SIGTERM, SIGINT or SIGHUP (logging out, for example) that hangs now ends after 5 seconds, instead of leaving Rostrum running until it is killed.</li>
+          <li>Global shortcuts through the desktop portal are no longer bound again after the session bus has gone, which could make Rostrum crash with Qt before 6.11.3.</li>
+          <li>A level or mute changed in another mixer on one of Rostrum's devices within a second of Rostrum's own change to it is now set back when that second is up.</li>
+          <li>The same for Studio Voice controls: a change made elsewhere within a second of Rostrum's own write is put back when that second is up.</li>
+          <li>Bluetooth headphones and mics are remembered across reconnects, with clearer A2DP recovery.</li>
+          <li>Check now works again after an update is ready.</li>
+          <li>Removing a PipeWire link no longer deletes the wrong object when PipeWire has already reused that registry ID.</li>
+          <li>Studio Voice's primary value labels update while you drag the controls.</li>
+        </ul>
+
+        <h2 id="v0-4-0">
+          <a href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0">0.4.0</a>
+          <span class="changelog-date">2026-11-19</span>
+        </h2>
+        <p>The AppImage needs glibc 2.43 or newer: Ubuntu 26.04 works; Debian 13 (2.41) and Fedora 43 (2.42) do not.</p>
+
+        <h3>Added</h3>
+        <ul>
+          <li>Each playback bus has Headphones and Stream levels, linked so existing scenes sound the same.</li>
+        </ul>
+
+        <h3>Changed</h3>
+        <ul>
+          <li>Rostrum needs PipeWire 1.4 or newer.</li>
+          <li>Studio Voice adds 20&nbsp;ms of delay instead of 10.</li>
+        </ul>
+
+        <h3>Fixed</h3>
+        <ul>
+          <li>Studio Voice no longer crackles in the headphones.</li>
+          <li>Studio Voice starts properly on PipeWire 1.4 instead of falling back to an unfiltered mic.</li>
+        </ul>
+
+        <h2 id="v0-3-0">
+          <a href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.3.0">0.3.0</a>
+          <span class="changelog-date">2026-11-17</span>
+        </h2>
+
+        <h3>Added</h3>
+        <ul>
+          <li>Rostrum warns when OBS loses its captures.</li>
+          <li>A hotkey that clashes asks before it replaces another.</li>
+        </ul>
+
+        <h3>Changed</h3>
+        <ul>
+          <li>Every page is redesigned.</li>
+          <li>The mic filters are now Studio Voice, with a de-esser and clearer defaults.</li>
+        </ul>
+
+        <h3>Fixed</h3>
+        <ul>
+          <li>Links and app routing recover after PipeWire or WirePlumber restarts.</li>
+        </ul>
+
+        <h2 id="v0-2-0">
+          <a href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.2.0">0.2.0</a>
+          <span class="changelog-date">2026-10-26</span>
+        </h2>
+
+        <h3>Added</h3>
+        <ul>
+          <li>Choose which buses reach your Twitch VOD.</li>
+          <li>Record buses on separate OBS tracks.</li>
+          <li>Control the mix with OpenDeck.</li>
+        </ul>
+
+        <h3>Fixed</h3>
+        <ul>
+          <li>Settings restore, OBS recording controls and status warnings, autostart entries, and AppImage packaging.</li>
+        </ul>
+
+        <h2 id="v0-1-0">
+          <a href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.1.0">0.1.0</a>
+          <span class="changelog-date">2026-10-04</span>
+        </h2>
+        <p>First release.</p>
+
+        <h3>Added</h3>
+        <ul>
+          <li>Buses, two mixes, scenes, OBS setup and live status, mic filters and mic check, global shortcuts and remote control, automatic app assignment, undo, a compact window, private crash reports and updates.</li>
+          <li>Stream readiness checks show controls, devices, routing and observed OBS captures with scoped results and expandable evidence.</li>
+          <li>An x86_64 AppImage, validated on Ubuntu 26.04 with glibc 2.43, PipeWire 1.6.2 and WirePlumber 0.5.13. Compatibility with other environments is not established.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer stage">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Rostrum home"><img src="favicon.svg" alt="" width="24" height="24"><span>Rostrum</span></a>
+        <p>Rostrum is free software by <a href="https://github.com/rostrum-audio">Rostrum Audio</a>, licensed under <a href="https://github.com/rostrum-audio/rostrum/blob/main/LICENSE">Apache-2.0</a>.</p>
+      </div>
+      <nav aria-label="Project links">
+        <ul>
+          <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum/discussions">Discussions</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum/wiki">Wiki</a></li>
+          <li><a href="https://github.com/rostrum-audio/rostrum/issues">Issues</a></li>
+          <li><a href="changelog.html" aria-current="page">Changelog</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><!--email_off--><a href="mailto:hello@getrostrum.dev">hello@getrostrum.dev</a><!--/email_off--></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
