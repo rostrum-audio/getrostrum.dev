@@ -2038,6 +2038,32 @@ th {
   scroll-margin-top: 6rem;
 }
 
+.doc h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc h2 a:hover {
+  color: var(--teal);
+}
+
+.doc .changelog-date {
+  margin-left: 0.55rem;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.doc h3 {
+  margin: 1.55rem 0 0.7rem;
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .doc p,
 .doc li {
   color: var(--text-muted);
