@@ -47,7 +47,7 @@
           <li><a href="https://github.com/rostrum-audio/rostrum">GitHub</a></li>
         </ul>
       </nav>
-      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download</a>
+      <a class="btn btn-primary btn-sm header-cta" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/Rostrum-0.5.0-x86_64.AppImage">Download</a>
       <details class="nav-menu">
         <summary aria-label="Menu">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -79,7 +79,7 @@
       <div class="wrap hero-inner">
         <a class="pill" href="#new">
           <span class="pill-dot" aria-hidden="true"></span>
-          <span>Rostrum 0.4.0 is out</span>
+          <span>Rostrum 0.5.0 is out</span>
           <span class="pill-sep" aria-hidden="true"></span>
           <span class="pill-link">What’s new <span aria-hidden="true">↓</span></span>
         </a>
@@ -90,15 +90,15 @@
           record individual buses on separate OBS tracks when you need their audio on its own.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">
+          <a class="btn btn-primary btn-lg" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/Rostrum-0.5.0-x86_64.AppImage">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-            Download 0.4.0 AppImage
+            Download 0.5.0 AppImage
           </a>
           <a class="btn btn-ghost btn-lg" href="https://github.com/rostrum-audio/rostrum">View on GitHub</a>
         </div>
         <p class="hero-note">
           <span>Free and open source (Apache-2.0)</span>
-          <span>0.4.0 is available for x86_64</span>
+          <span>0.5.0 is available for x86_64</span>
           <span>Validated on Ubuntu 26.04</span>
           <span class="hero-note-line">glibc 2.43+ required (Debian 13 and Fedora 43 are below that floor). <a href="#install">Requirements and launch</a></span>
         </p>
@@ -147,22 +147,23 @@
     <section class="new-band" id="new" aria-labelledby="new-title">
       <div class="wrap new-inner">
         <div class="new-head" data-reveal>
-          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>New in 0.4.0</p>
-          <h2 id="new-title">Two levels on every bus.</h2>
+          <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>New in 0.5.0</p>
+          <h2 id="new-title">Chat Mic, OpenDeck and D-Bus.</h2>
+          <p>Discord and games can hear bus clips through Chat Mic, OpenDeck gains volume keys, Studio Voice, push to talk and Multi Actions, and the mix can be followed over D-Bus without polling. Quits that hang end after five seconds, and a mute on the mic outside Rostrum shows up for mute lights.</p>
           <p><a class="arrow-link" href="changelog.html">Full changelog <span aria-hidden="true">→</span></a></p>
         </div>
         <ul class="new-list">
           <li data-reveal>
-            <h3>Headphones and Stream levels</h3>
-            <p>Each playback bus now has Headphones and Stream levels, linked so existing scenes sound the same.</p>
+            <h3>Voice chat</h3>
+            <p>Tick <strong>Voice chat</strong> on a playback bus so Discord and games hear that bus through <strong>Rostrum Chat Mic</strong> (your filtered mic plus those clips). The bus gets a Voice chat fader and mute; Mute Mic silences your voice but not the clips; Panic mute silences both.</p>
           </li>
           <li data-reveal>
-            <h3>Steadier Studio Voice</h3>
-            <p>Studio Voice no longer crackles in the headphones (it now adds 20 ms of delay instead of 10) and starts properly on PipeWire 1.4 instead of falling back to an unfiltered mic.</p>
+            <h3>OpenDeck actions</h3>
+            <p>OpenDeck plugin actions: Volume down and Volume up (with Side and Step; repeat while held), Studio Voice, and Push to talk. Toggle bus mute can take a bus off the stream or off your headphones only. Every action except Push to talk works inside an OpenDeck Multi Action.</p>
           </li>
           <li data-reveal>
-            <h3>Needs PipeWire 1.4</h3>
-            <p>Rostrum now needs PipeWire 1.4 or newer. Check yours with <code>pipewire --version</code>.</p>
+            <h3>Follow the mix over D-Bus</h3>
+            <p>D-Bus signals <code>BusLevelsChanged</code> and <code>BusChatChanged</code> send those list rows when one changes, at most once every 50&nbsp;ms each, so motor faders and key lights can follow Rostrum without polling.</p>
           </li>
         </ul>
       </div>
@@ -255,7 +256,7 @@
         <div class="section-head" data-reveal>
           <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Features</p>
           <h2 id="features-title">Built for going live.</h2>
-          <p class="section-lede">Included in Rostrum 0.4.0.</p>
+          <p class="section-lede">Included in Rostrum 0.5.0.</p>
         </div>
 
         <div class="bento">
@@ -346,7 +347,7 @@
           </article>
         </div>
 
-        <h3 class="list-head" data-reveal>And the rest of 0.4.0</h3>
+        <h3 class="list-head" data-reveal>And the rest of 0.5.0</h3>
         <ul class="feature-list">
           <li data-reveal><h4>Six buses to start</h4><p>Mic, Game, Voice, Music, Alerts and Desktop, each with mute. Every playback bus gets solo plus a Headphones fader and a Stream fader, linked by default. Add more, up to twelve.</p></li>
           <li data-reveal><h4>Headphones and Stream mixes</h4><p>Send each bus to your headphones, the stream, or both, at its own level for each mix. Headphones Only removes Stream Mix sends; Stream Only removes headphone sends. Independent OBS captures can bypass these exclusions.</p></li>
@@ -404,7 +405,7 @@
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="eyebrow"><span class="meters" aria-hidden="true"><i></i><i></i><i></i></span>Install</p>
-          <h2 id="install-title">Get Rostrum 0.4.0</h2>
+          <h2 id="install-title">Get Rostrum 0.5.0</h2>
           <p class="section-lede">One x86_64 AppImage. Check it, make it executable and run it.</p>
         </div>
 
@@ -412,19 +413,19 @@
           <div class="panel" data-reveal>
             <h3>Download the x86_64 AppImage</h3>
             <div class="dl-links">
-              <a class="btn btn-primary" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Rostrum 0.4.0 AppImage</a>
-              <a class="btn btn-ghost" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/SHA256SUMS">SHA256SUMS</a>
-              <a class="btn btn-ghost" href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0">Release notes</a>
+              <a class="btn btn-primary" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/Rostrum-0.5.0-x86_64.AppImage">Rostrum 0.5.0 AppImage</a>
+              <a class="btn btn-ghost" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/SHA256SUMS">SHA256SUMS</a>
+              <a class="btn btn-ghost" href="https://github.com/rostrum-audio/rostrum/releases/tag/v0.5.0">Release notes</a>
             </div>
             <p>Save the AppImage and checksum file in the same folder, then run:</p>
             <div class="code">
 <pre data-copy tabindex="0"><code>sha256sum -c SHA256SUMS &amp;&amp;
-chmod +x Rostrum-0.4.0-x86_64.AppImage &amp;&amp;
-./Rostrum-0.4.0-x86_64.AppImage</code></pre>
+chmod +x Rostrum-0.5.0-x86_64.AppImage &amp;&amp;
+./Rostrum-0.5.0-x86_64.AppImage</code></pre>
             </div>
             <p>If FUSE is unavailable, run it this way instead:</p>
             <div class="code">
-<pre data-copy tabindex="0"><code>./Rostrum-0.4.0-x86_64.AppImage --appimage-extract-and-run</code></pre>
+<pre data-copy tabindex="0"><code>./Rostrum-0.5.0-x86_64.AppImage --appimage-extract-and-run</code></pre>
             </div>
             <p class="muted">
               Fully quit an existing Rostrum through its tray/menu Quit first; closing the window can
@@ -449,7 +450,7 @@ chmod +x Rostrum-0.4.0-x86_64.AppImage &amp;&amp;
               for every newer distribution. Older glibc and other architectures are unsupported by
               this artifact. A working audio session, desktop D-Bus, X11 or Wayland, graphics/font
               libraries and FUSE for mounted launch are required. See the
-              <a href="https://github.com/rostrum-audio/rostrum/blob/v0.4.0/docs/releasing.md#what-gets-published">host runtime packages</a>.
+              <a href="https://github.com/rostrum-audio/rostrum/blob/v0.5.0/docs/releasing.md#what-gets-published">host runtime packages</a>.
             </p>
           </div>
         </div>
@@ -600,7 +601,7 @@ chmod +x Rostrum-0.4.0-x86_64.AppImage &amp;&amp;
             <summary>Which Linux distributions does it run on?</summary>
             <div class="guide-body">
               <p>
-                The 0.4.0 AppImage is for x86_64 and needs glibc 2.43 or newer. It was validated on
+                The 0.5.0 AppImage is for x86_64 and needs glibc 2.43 or newer. It was validated on
                 Ubuntu 26.04; Debian 13 (glibc 2.41) and Fedora 43 (2.42) are below that floor.
                 <a href="https://github.com/rostrum-audio/rostrum#build-from-source">Source-build instructions</a>
                 cover Ubuntu, Fedora and Arch, with minimums of PipeWire 1.4+, WirePlumber 0.5+, Qt 6.5+
@@ -691,7 +692,7 @@ chmod +x Rostrum-0.4.0-x86_64.AppImage &amp;&amp;
         <h2 id="cta-title">Give every source its own fader.</h2>
         <p>Free and open source, for Linux with PipeWire.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage">Download 0.4.0 AppImage</a>
+          <a class="btn btn-primary btn-lg" href="https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/Rostrum-0.5.0-x86_64.AppImage">Download 0.5.0 AppImage</a>
           <a class="btn btn-ghost btn-lg" href="https://github.com/rostrum-audio/rostrum">View on GitHub</a>
         </div>
       </div>
