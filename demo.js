@@ -401,7 +401,7 @@
           <div class="st-group"><h3>OBS</h3>
             ${item('set-follow', 'Follow OBS while it runs', 'Shows LIVE and REC badges and switches scenes with OBS. Turn off to connect only while the OBS page is open.')}
           </div>
-          <div class="st-group"><h3>OpenDeck</h3><p class="sub">Toggle the mic, mute a bus, switch scenes or use panic mute from a deck. Install the bundled plugin here in the app.</p></div>
+          <div class="st-group"><h3>OpenDeck</h3><p class="sub">Toggle mic, Panic mute, Switch scene, Toggle bus mute, Volume down, Volume up, Studio Voice or Push to talk from a deck. Install the bundled plugin here in the app.</p></div>
         </div>
         <div role="tabpanel" id="rw-stp-application" aria-labelledby="rw-st-application" data-stp="application" hidden>
           <div class="st-group"><h3>Updates</h3>
