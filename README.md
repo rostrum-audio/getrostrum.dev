@@ -17,7 +17,7 @@ Bugs and feature requests for the app go to the
 | File | Purpose |
 | --- | --- |
 | `index.html` | Landing page |
-| `changelog.html` | Release notes by version (also at `/changelog`); keep in sync with the app's `CHANGELOG.md` |
+| `changelog.html` | Release notes by version. Cloudflare Pages pretty URLs serve it at `/changelog` (same as `/privacy`); do not add a `/changelog` → `changelog.html` rewrite in `_redirects` or it loops with the `.html` strip. Keep in sync with the app's `CHANGELOG.md` |
 | `privacy.html` | Privacy summary, linking to the app's full `docs/privacy.md` |
 | `404.html` | Not found page (Cloudflare Pages serves it automatically); uses root-absolute paths |
 | `style.css` | Shared stylesheet; light and dark follow `prefers-color-scheme`, while the header, hero, closing band and footer stay dark |
