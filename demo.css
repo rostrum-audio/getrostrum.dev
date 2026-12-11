@@ -902,7 +902,7 @@
 }
 
 .mx-strip.has-chat .mx-faders {
-  grid-template-columns: 6px 22px 1fr 22px 6px 22px;
+  grid-template-columns: 6px 22px 1fr 22px 6px 48px;
 }
 
 .mx-faders.mic {
@@ -978,15 +978,19 @@
 }
 
 .mx-strip.has-chat .mx-flabels {
-  grid-template-columns: 6px 22px 1fr 22px 6px 22px;
+  grid-template-columns: 6px 22px 1fr 22px 6px 48px;
 }
 
 .mx-chatlabel {
   grid-column: 6;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--w-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mx-flabels span:nth-child(1) {
