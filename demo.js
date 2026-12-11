@@ -242,7 +242,7 @@
         <div class="vmeter" aria-hidden="true"><i data-meter="${b.id}-st"></i></div>
         <input type="range" class="fader mx-chatfader" min="0" max="100" data-field="chatVol" aria-label="${b.name} voice chat level" hidden>
       </div>
-      <div class="mx-flabels" aria-hidden="true" data-b="flabels"><span>${I.hp}</span><span>${REC}</span><span class="mx-chatlabel" hidden title="Voice chat">VC</span></div>
+      <div class="mx-flabels" aria-hidden="true" data-b="flabels"><span>${I.hp}</span><span>${REC}</span><span class="mx-chatlabel" hidden>Voice chat</span></div>
       <button type="button" class="mx-link" data-act="link" aria-pressed="true"></button>
       <button type="button" class="mx-chatmute" data-act="chat-mute" aria-pressed="false" aria-label="${b.name}: Mute sounds in voice chat" title="Mute sounds in voice chat" hidden>M</button>
       <input type="range" class="hslider bal" min="-100" max="100" data-field="bal" aria-label="${b.name} balance">
