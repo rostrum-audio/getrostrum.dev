@@ -13,9 +13,9 @@
   <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=fb0c08be">
   <link rel="stylesheet" href="signal-flow.css?v=5a2e1c54">
-  <link rel="stylesheet" href="demo.css?v=2f475a69">
+  <link rel="stylesheet" href="demo.css?v=cc36807e">
   <script src="site.js?v=cd1011d9" defer></script>
-  <script src="demo.js?v=84682adb" defer></script>
+  <script src="demo.js?v=4e9f515f" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rostrum">
   <meta property="og:title" content="Rostrum: a stream mix console for Linux">
@@ -636,9 +636,11 @@ chmod +x Rostrum-0.5.0-x86_64.AppImage &amp;&amp;
             <summary>Does Studio Voice add delay?</summary>
             <div class="guide-body">
               <p>
-                Noise removal adds 20 ms: one frame to collect the audio and one to finish cleaning it.
-                In 0.4.0 that went up from 10 ms, and Studio Voice no longer crackles in the headphones.
-                Studio Voice is optional.
+                Noise removal adds 40&nbsp;ms with the bundled model (30&nbsp;ms with system RNNoise
+                0.1). The dry path is delayed to match, so original and noise-reduced voice stay in
+                time when Strength is below 100%. In 0.4.0 the queue hop alone went from 10&nbsp;ms to
+                20&nbsp;ms, and Studio Voice no longer crackles in the headphones. Studio Voice is
+                optional.
               </p>
             </div>
           </details>

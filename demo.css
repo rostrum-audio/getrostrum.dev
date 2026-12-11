@@ -901,8 +901,54 @@
   transition: opacity 0.2s;
 }
 
+.mx-strip.has-chat .mx-faders {
+  grid-template-columns: 6px 22px 1fr 22px 6px 22px;
+}
+
 .mx-faders.mic {
   grid-template-columns: 6px 26px 1fr;
+}
+
+.mx-chatfader[hidden],
+.mx-chatlabel[hidden],
+.mx-chatmute[hidden],
+.mx-chatmic[hidden] {
+  display: none !important;
+}
+
+.mx-chatmic {
+  margin-left: 0.25rem;
+  color: #7dcea0;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.mx-chat {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--w-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mx-chatmute {
+  align-self: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--w-border);
+  border-radius: 4px;
+  background: var(--w-raise);
+  color: var(--w-text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mx-chatmute[aria-pressed="true"] {
+  background: #5c2229;
+  color: #ffb3bb;
+  border-color: #7a3038;
 }
 
 .ticks {
@@ -928,6 +974,18 @@
   justify-items: center;
   gap: 0 4px;
   margin-top: -0.2rem;
+  color: var(--w-muted);
+}
+
+.mx-strip.has-chat .mx-flabels {
+  grid-template-columns: 6px 22px 1fr 22px 6px 22px;
+}
+
+.mx-chatlabel {
+  grid-column: 6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--w-muted);
 }
 

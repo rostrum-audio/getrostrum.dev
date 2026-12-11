@@ -121,7 +121,20 @@
 
   function busDefault(id) {
     const quiet = id === 'music' || id === 'mic';
-    return { hp: 100, st: 100, gain: 67, linked: true, bal: 0, muted: false, solo: false, dest: quiet ? 'stream' : 'both', vod: !quiet };
+    return {
+      hp: 100,
+      st: 100,
+      gain: 67,
+      linked: true,
+      bal: 0,
+      muted: false,
+      solo: false,
+      dest: quiet ? 'stream' : 'both',
+      vod: !quiet,
+      chat: false,
+      chatVol: 70,
+      chatMuted: false,
+    };
   }
 
   function makeMix(over = {}) {
@@ -131,9 +144,10 @@
   }
 
   function initialState() {
+    // Alerts has Voice chat on in Live so the demo shows the Chat Mic path from the start.
     const scenes = {
-      Live: makeMix(),
-      'Just Chatting': makeMix({ game: { hp: 58, st: 52 }, music: { st: 84 }, desktop: { hp: 90, st: 84 } }),
+      Live: makeMix({ alerts: { chat: true } }),
+      'Just Chatting': makeMix({ game: { hp: 58, st: 52 }, music: { st: 84 }, desktop: { hp: 90, st: 84 }, alerts: { chat: true } }),
       BRB: makeMix({ mic: { muted: true }, game: { muted: true }, voice: { st: 0, linked: false }, music: { st: 100 } }),
     };
     return {
@@ -202,7 +216,7 @@
   function stripHtml(b) {
     if (b.input) {
       return `<div class="mx-strip mx-micstrip bus-mic" data-bus="mic" role="group" aria-label="Mic">
-        <div class="mx-shead"><span class="dot"></span>${I.mic}<span>Mic</span><span class="mx-badge" data-b="badge"></span></div>
+        <div class="mx-shead"><span class="dot"></span>${I.mic}<span>Mic</span><span class="mx-chatmic" data-b="chatmic" hidden>Chat Mic</span><span class="mx-badge" data-b="badge"></span></div>
         <p class="mx-auto">Gain</p>
         <div class="mx-faders mic">
           <div class="vmeter" aria-hidden="true"><i data-meter="mic"></i></div>
@@ -220,21 +234,24 @@
     return `<div class="mx-strip bus-${b.id}" data-bus="${b.id}" role="group" aria-label="${b.name}">
       <div class="mx-shead"><span class="dot"></span><span>${b.name}</span><span class="mx-badge" data-b="badge"></span></div>
       <p class="mx-auto">${b.auto}</p>
-      <div class="mx-faders">
+      <div class="mx-faders" data-b="faders">
         <div class="vmeter" aria-hidden="true"><i data-meter="${b.id}-hp"></i></div>
         <input type="range" class="fader" min="0" max="100" data-field="hp" aria-label="${b.name} headphones level">
         <div class="ticks" aria-hidden="true">${ticksHtml(PLAY_TICKS)}</div>
         <input type="range" class="fader" min="0" max="100" data-field="st" aria-label="${b.name} stream level">
         <div class="vmeter" aria-hidden="true"><i data-meter="${b.id}-st"></i></div>
+        <input type="range" class="fader mx-chatfader" min="0" max="100" data-field="chatVol" aria-label="${b.name} voice chat level" hidden>
       </div>
-      <div class="mx-flabels" aria-hidden="true"><span>${I.hp}</span><span>${REC}</span></div>
+      <div class="mx-flabels" aria-hidden="true" data-b="flabels"><span>${I.hp}</span><span>${REC}</span><span class="mx-chatlabel" hidden title="Voice chat">VC</span></div>
       <button type="button" class="mx-link" data-act="link" aria-pressed="true"></button>
+      <button type="button" class="mx-chatmute" data-act="chat-mute" aria-pressed="false" aria-label="${b.name}: Mute sounds in voice chat" title="Mute sounds in voice chat" hidden>M</button>
       <input type="range" class="hslider bal" min="-100" max="100" data-field="bal" aria-label="${b.name} balance">
       <div class="mx-ms">
         <button type="button" data-act="mute" aria-pressed="false" aria-label="${b.name} mute">M</button>
         <button type="button" data-act="solo" aria-pressed="false" aria-label="${b.name} solo">S</button>
       </div>
       ${destHtml(b.name)}
+      <label class="mx-chat"><input type="checkbox" data-field="chat"> Voice chat</label>
       <label class="mx-vod"><input type="checkbox" data-field="vod"> Include in Twitch VOD</label>
       <div class="mx-chips" data-chips></div>
     </div>`;
@@ -580,6 +597,12 @@
         setAttr($(strip, '[data-act="fx"]'), 'aria-pressed', S.voice.on);
         setAttr($(strip, '[data-act="sidetone"]'), 'aria-pressed', S.voice.sidetone);
         setText(bind(strip, 'side'), S.voice.sidetone ? 'On' : 'Off');
+        const chatMicOn = PLAY.some(p => S.mix.buses[p.id].chat);
+        const chatMic = bind(strip, 'chatmic');
+        chatMic.hidden = !chatMicOn;
+        chatMic.title = chatMicOn
+          ? 'Apps that record your mic get your voice plus the sounds you send to voice chat'
+          : '';
         continue;
       }
       setVal($(strip, '[data-field="hp"]'), b.hp);
@@ -592,6 +615,20 @@
         link.innerHTML = (b.linked ? I.link : I.unlink) + `<span class="rw-vh">Link Headphones and Stream</span>`;
         link.title = b.linked ? 'Unlink' : 'Link Headphones and Stream';
       });
+      const chatOn = !!b.chat;
+      strip.classList.toggle('has-chat', chatOn);
+      setChecked($(strip, '[data-field="chat"]'), chatOn);
+      const chatFader = $(strip, '[data-field="chatVol"]');
+      const chatLabel = $(strip, '.mx-chatlabel');
+      const chatMute = $(strip, '[data-act="chat-mute"]');
+      chatFader.hidden = !chatOn;
+      chatLabel.hidden = !chatOn;
+      chatMute.hidden = !chatOn;
+      if (chatOn) {
+        setVal(chatFader, b.chatVol);
+        setAttr(chatMute, 'aria-pressed', b.chatMuted);
+        chatFader.disabled = b.chatMuted || b.muted;
+      }
       const vod = $(strip, '[data-field="vod"]');
       setChecked(vod, b.vod);
       vod.disabled = !hasSt(b.dest);
@@ -1220,6 +1257,9 @@
       case 'sidetone':
         S.voice.sidetone = !S.voice.sidetone;
         return sync();
+      case 'chat-mute':
+        b.chatMuted = !b.chatMuted;
+        return changed();
       case 'move-app':
         return moveApp(t.dataset.app, t.dataset.to, true);
       case 'load-scene':
@@ -1329,6 +1369,10 @@
         finishTween();
         b.gain = v;
         return changed();
+      case 'chatVol':
+        finishTween();
+        b.chatVol = v;
+        return changed();
       case 'bal':
         finishTween();
         b.bal = Math.abs(v) < 4 ? 0 : v;
@@ -1363,6 +1407,9 @@
     switch (f) {
       case 'vod':
         S.mix.buses[el.closest('.mx-strip').dataset.bus].vod = on;
+        return changed();
+      case 'chat':
+        S.mix.buses[el.closest('.mx-strip').dataset.bus].chat = on;
         return changed();
       case 'app-bus':
         return moveApp(appOf(el).id, el.value, false);
