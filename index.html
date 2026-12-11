@@ -387,7 +387,7 @@
           </li>
           <li data-reveal>
             <strong>Crash reports are your call</strong>
-            <span>Official builds include optional crash reports to Sentry. By default Rostrum asks after a crash; you can inspect the report before sending, or choose Always or Never. No names, paths, device names or user IDs. Ordinary source builds omit crash reporting.</span>
+            <span>Official builds include optional crash reports to Sentry. By default Rostrum asks after a crash; you can inspect the report before sending, or choose Always or Never. Names, paths, device names and installation IDs are stripped before send. Ordinary source builds omit crash reporting.</span>
           </li>
           <li data-reveal>
             <strong>OBS stays on your computer</strong>
@@ -638,9 +638,7 @@ chmod +x Rostrum-0.5.0-x86_64.AppImage &amp;&amp;
               <p>
                 Noise removal adds 40&nbsp;ms with the bundled model (30&nbsp;ms with system RNNoise
                 0.1). The dry path is delayed to match, so original and noise-reduced voice stay in
-                time when Strength is below 100%. In 0.4.0 the queue hop alone went from 10&nbsp;ms to
-                20&nbsp;ms, and Studio Voice no longer crackles in the headphones. Studio Voice is
-                optional.
+                time when Strength is below 100%. Studio Voice is optional.
               </p>
             </div>
           </details>
